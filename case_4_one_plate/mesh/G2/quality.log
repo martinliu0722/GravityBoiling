@@ -1,0 +1,162 @@
+
+Opening input/output transcript to file "C:\Users\martin\AppData\Local\Temp\plate241_h1m4_f7o\solve\G2\\fluent-20261220-123512-10808.trn".
+Auto-Transcript Start Time:  12:35:12, 20 Dec 2026 中国标准时间 
+
+              Welcome to ANSYS Fluent 2024 R1
+
+              Copyright 1987-2024 ANSYS, Inc. All Rights Reserved.
+              Unauthorized use, distribution or duplication is prohibited.
+              This product is subject to U.S. laws governing export and re-export.
+              For full Legal Notice, see documentation.
+
+Build Time: Nov 22 2023 10:31:01 EST  Build Id: 10184  
+ 
+Connected License Server List:	1055@LOCALHOST
+Host spawning Node 0 on machine "MARTIN-DESKTOP" (win64).
+
+----------------------------------------------------------------------------------
+ID    Hostname        Core  O.S.         PID    Vendor                           
+----------------------------------------------------------------------------------
+n3    MARTIN-DESKTOP  4/16  Windows-x64  18556  Intel(R) Core(TM) i5-14490F      
+n2    MARTIN-DESKTOP  3/16  Windows-x64  13008  Intel(R) Core(TM) i5-14490F      
+n1    MARTIN-DESKTOP  2/16  Windows-x64  37324  Intel(R) Core(TM) i5-14490F      
+n0*   MARTIN-DESKTOP  1/16  Windows-x64  31760  Intel(R) Core(TM) i5-14490F      
+host  MARTIN-DESKTOP        Windows-x64  25364  Intel(R) Core(TM) i5-14490F      
+
+MPI Option Selected: intel
+Selected system interconnect: default
+----------------------------------------------------------------------------------
+
+Cleanup script file is C:\\Users\\martin\\AppData\\Local\\Temp\\plate241_h1m4_f7o\\solve\\G2\\cleanup-fluent-MARTIN-DESKTOP-25364.bat
+
+Reading journal file quality.jou...
+
+> /file/set-tui-version "24.1"
+
+> /file/read-case G2.msh.h5
+Fast-loading "D:\ANSYS Inc\v241\fluent\fluent24.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+MARTIN-DESKTOP is already loaded (84.1272).                       Process affinity not being set.
+
+Reading from MARTIN-DESKTOP:"C:\Users\martin\AppData\Local\Temp\plate241_h1m4_f7o\solve\G2\G2.msh.h5" in NODE0 mode ...
+  Reading mesh ...
+       71932 cells,     5 cell zones ...
+          64416 hexahedral cells,  zone id: 10
+           1364 hexahedral cells,  zone id: 12
+           2394 hexahedral cells,  zone id: 14
+           1364 hexahedral cells,  zone id: 11
+           2394 hexahedral cells,  zone id: 13
+      314998 faces,    16 face zones ...
+             96 quadrilateral internal faces,  zone id: 4
+            126 quadrilateral internal faces,  zone id: 3
+             96 quadrilateral internal faces,  zone id: 2
+            126 quadrilateral internal faces,  zone id: 1
+            874 quadrilateral wall faces,  zone id: 23
+           1578 quadrilateral wall faces,  zone id: 22
+            874 quadrilateral wall faces,  zone id: 21
+           1578 quadrilateral wall faces,  zone id: 20
+         193248 quadrilateral wall faces,  zone id: 19
+            126 quadrilateral pressure-outlet faces,  zone id: 18
+            126 quadrilateral velocity-inlet faces,  zone id: 17
+           6619 quadrilateral interior faces,  zone id: 9
+           3192 quadrilateral interior faces,  zone id: 8
+           6619 quadrilateral interior faces,  zone id: 7
+           3192 quadrilateral interior faces,  zone id: 6
+          96528 quadrilateral interior faces,  zone id: 5
+      203412 nodes,     6 node zones ...
+
+Building...
+     mesh
+	auto partitioning mesh by Metis (fast),
+	distributing mesh
+		parts....,
+		faces....,
+		nodes....,
+		cells....,
+        bandwidth reduction using Reverse Cuthill-McKee: 934/130 = 7.18462
+     materials,
+     interface,
+     domains,
+     zones,
+	interior-fluid_channel-fluid_out_header
+	interior-fluid_out_header-fluid_out_port
+	interior-fluid_channel-fluid_in_header
+	interior-fluid_in_header-fluid_in_port
+	wall-fluid_in_port
+	wall-fluid_in_header
+	wall-fluid_out_port
+	wall-fluid_out_header
+	wall-fluid_channel
+	outlet
+	inlet
+	interior-fluid_in_port
+	interior-fluid_in_header
+	interior-fluid_out_port
+	interior-fluid_out_header
+	interior-fluid_channel
+	fluid_channel
+	fluid_out_header
+	fluid_out_port
+	fluid_in_header
+	fluid_in_port
+     parallel,
+Done.
+
+> /mesh/check
+
+ Domain Extents:
+   x-coordinate: min (m) = -7.860000e-03, max (m) = 6.898600e-01
+   y-coordinate: min (m) = 0.000000e+00, max (m) = 2.000000e-02
+   z-coordinate: min (m) = -6.200000e-02, max (m) = 0.000000e+00
+ Volume statistics:
+   minimum volume (m3): 4.210526e-10
+   maximum volume (m3): 7.200000e-10
+     total volume (m3): 5.058235e-05
+ Face area statistics:
+   minimum face area (m2): 3.200000e-07
+   maximum face area (m2): 9.684211e-07
+ Checking mesh.....................................
+Done.
+ 
+> /mesh/quality
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  9.84967e-01 cell 0 on zone 11 (ID: 69188 on partition: 3) at location ( 5.02655e-03,  4.00000e-04, -3.91442e-04)
+
+Maximum Aspect Ratio =  2.77501e+00 cell 53 on zone 12 (ID: 64582 on partition: 1) at location ( 6.77040e-01,  4.00000e-04, -1.03463e-03)
+
+> /define/boundary-conditions/list-zones
+  id  name                       type                material              kind
+----  -------------------------  ------------------  --------------------  ----
+  13  fluid_in_port              fluid               air                   cell
+  11  fluid_in_header            fluid               air                   cell
+  14  fluid_out_port             fluid               air                   cell
+  12  fluid_out_header           fluid               air                   cell
+  10  fluid_channel              fluid               air                   cell
+   5  interior-fluid_channel     interior                                  face
+   6  interior-fluid_out_header  interior                                  face
+   7  interior-fluid_out_port    interior                                  face
+   8  interior-fluid_in_header   interior                                  face
+   9  interior-fluid_in_port     interior                                  face
+  17  inlet                      velocity-inlet                            face
+  18  outlet                     pressure-outlet                           face
+  19  wall-fluid_channel         wall                air                   face
+  20  wall-fluid_out_header      wall                air                   face
+  21  wall-fluid_out_port        wall                air                   face
+  22  wall-fluid_in_header       wall                air                   face
+  23  wall-fluid_in_port         wall                air                   face
+   1  interior-fluid_in_header-fluid_in_port  interior                                  face
+   2  interior-fluid_channel-fluid_in_header  interior                                  face
+   3  interior-fluid_out_header-fluid_out_port  interior                                  face
+   4  interior-fluid_channel-fluid_out_header  interior                                  face
+
+> (display (file-exists? "G2.msh.h5"))
+#t
+
+> /exit yes
+Auto-Transcript Stop Time:  12:35:31, 20 Dec 2026 中国标准时间 
+Total Transcript Time: 0 Minute 19 Second.
+
+Automatic transcript closed.

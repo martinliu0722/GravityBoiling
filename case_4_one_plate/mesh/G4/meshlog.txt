@@ -1,0 +1,10 @@
+'G4'
+[(1, 188), (31, 12), (3, 212), (2, 212), (67, 8), (8, 8), (1119, 192), (14, 12), (20, 18), (56, 8)]
+('phase', Ansys.Mechanical.DataModel.Enums.PhaseType.LiquidGas, <type 'PhaseType'>)
+[('inlet', 2), ('outlet', 2), ('wall', 332)]
+('channel', 48, 48)
+('header', 10, 10)
+('port', 4, 4)
+'generating'
+('generated', 681126, 352372)
+[]

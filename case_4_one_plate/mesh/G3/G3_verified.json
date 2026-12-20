@@ -1,0 +1,12 @@
+{
+  "iterations": 6700,
+  "mean_dp_Pa": 2019.9171895186473,
+  "imbalance": 1.6633747966972777e-08,
+  "range_ratio": 0.0013412434398291765,
+  "max_residual": 4.827e-06,
+  "converged": true,
+  "inlet_kg_s": -0.01500000000000001,
+  "outlet_kg_s": 0.014999999750493752,
+  "outlet_reverse_kg_s": 0.0,
+  "outlet_reverse_faces": 0
+}

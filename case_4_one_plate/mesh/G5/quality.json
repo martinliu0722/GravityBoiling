@@ -1,0 +1,22 @@
+{
+  "case": "G5",
+  "cells": 2128744,
+  "hex": {
+    "fluid_channel": 1932768,
+    "fluid_in_header": 32640,
+    "fluid_out_header": 32640,
+    "fluid_in_port": 65348,
+    "fluid_out_port": 65348
+  },
+  "volume_mm3": 50582.35199999995,
+  "max_ratio": 1.4785697275672185,
+  "worst_mm": [
+    676.65,
+    1.4666666666666668,
+    -15.59851063829787
+  ],
+  "violations": 0,
+  "orthogonal": 0.99918,
+  "min_volume": 1.615801e-11,
+  "passed": true
+}

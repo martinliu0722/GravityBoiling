@@ -1,0 +1,8 @@
+{
+  "iterations": 6500,
+  "mean_dp_Pa": 1960.4583834009588,
+  "imbalance": 3.6205565397591975e-08,
+  "range_ratio": 0.001824961307402262,
+  "max_residual": 9.4623e-06,
+  "converged": true
+}

@@ -1,0 +1,22 @@
+{
+  "case": "G3",
+  "cells": 177504,
+  "hex": {
+    "fluid_channel": 161088,
+    "fluid_in_header": 2688,
+    "fluid_out_header": 2688,
+    "fluid_in_port": 5520,
+    "fluid_out_port": 5520
+  },
+  "volume_mm3": 50582.351999999955,
+  "max_ratio": 1.5720000000031704,
+  "worst_mm": [
+    682.0,
+    18.800000000000004,
+    -29.46449999999999
+  ],
+  "violations": 0,
+  "orthogonal": 0.998018,
+  "min_volume": 1.717612e-10,
+  "passed": true
+}

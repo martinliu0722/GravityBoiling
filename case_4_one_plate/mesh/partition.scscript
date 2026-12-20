@@ -1,0 +1,58 @@
+# Python Script, API Version = V241
+import sys
+folder = '@WORK@'
+def log(s):
+    f=open(folder+'/partition.txt','a')
+    f.write(str(s)+'\n')
+    f.close()
+
+def bounds(b):
+    box=b.Shape.GetBoundingBox(Matrix.Identity)
+    return tuple(round(v*1000,5) for p in [box.MinCorner,box.MaxCorner] for v in [p.X,p.Y,p.Z])
+
+def cut(axis,position,select=lambda a:True):
+    selected=[b for b in part.Bodies if bounds(b)[axis]<position<bounds(b)[axis+3] and select(bounds(b))]
+    log((axis,position,len(selected)))
+    origin=[0.,0.,0.]
+    origin[axis]=position/1000.
+    plane=Plane.Create(Frame.Create(Point.Create(*origin),[Direction.DirY,Direction.DirZ,Direction.DirX][axis],[Direction.DirZ,Direction.DirX,Direction.DirY][axis]))
+    SplitBody.ByCutter(BodySelection.Create(selected),plane,None)
+    log(part.Bodies.Count)
+
+try:
+    DocumentOpen.Execute(folder+'/plate.scdoc')
+    part=GetRootPart()
+    v0=part.Bodies[0].Shape.Volume
+    log((v0,bounds(part.Bodies[0])))
+    cut(0,5.5)
+    cut(0,676.5)
+    cut(1,1.6)
+    for x in (0.,682.,1.,681.):
+        cut(0,x)
+    for z in (-24.37,-33.23):
+        cut(2,z,lambda a:a[3]-a[0]==1.0 and a[4]==1.6)
+    import os
+    coarse=os.path.exists(folder+'/coarse.flag')
+    if coarse:
+        cut(0,4.5)
+        cut(0,677.5)
+    channels=0
+    for i,b in enumerate(part.Bodies):
+        a=bounds(b)
+        log((a,b.Shape.Volume))
+        if a[0]==5.5 and a[3]==676.5:
+            assert abs(a[5]-a[2]-0.9)<1e-5 and a[4]==1.6
+            channels+=1
+            b.Name='channel_%02d'%(1+int(round(-a[5]/1.3)))
+        else:
+            end='in' if a[0]<5.5 else 'out'
+            b.Name=('%s_%s_%02d'%(end,'port' if a[1]==1.6 else 'header',i))
+    assert channels==48
+    assert abs(sum(b.Shape.Volume for b in part.Bodies)-v0)<1e-13
+    part.ShareTopology=type(part.ShareTopology).Share
+    log(part.ShareTopology)
+    DocumentSave.Execute(folder+('/coarse.scdoc' if coarse else '/partition.scdoc'))
+    log('saved')
+except:
+    log(repr(sys.exc_info()))
+    log(sys.exc_info()[2].tb_lineno)

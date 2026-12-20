@@ -1,0 +1,20 @@
+/file/set-tui-version "24.1"
+/file/confirm-overwrite? no
+/file/read-case merged.cas.h5
+/define/models/viscous/laminar yes
+/define/operating-conditions/operating-pressure 480000
+/define/operating-conditions/gravity yes 0 0 -9.81
+/define/materials/change-create air r134a-liq yes constant 1245.306401341535 no no yes constant 0.00022214083257399646 no no no yes
+/define/boundary-conditions/zone-type inlet mass-flow-inlet
+/define/boundary-conditions/set/mass-flow-inlet inlet () mass-flow no 0.015 quit
+/solve/set/gradient-scheme yes
+/solve/set/p-v-coupling 20
+/solve/set/discretization-scheme pressure 12
+/solve/set/discretization-scheme mom 1
+/solve/monitors/residual/check-convergence? no no no no
+/solve/set/under-relaxation mom 0.35
+/solve/initialize/hyb-initialization
+/solve/iterate 300
+/file/write-case-data G4_steady.cas.h5
+(display "G4_JOB_OK")
+/exit yes

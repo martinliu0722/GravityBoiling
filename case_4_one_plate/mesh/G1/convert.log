@@ -1,0 +1,76 @@
+
+Opening input/output transcript to file "C:\Users\martin\AppData\Local\Temp\plate241_h1m4_f7o\refined\G1\\fluent-20261220-123214-39612.trn".
+Auto-Transcript Start Time:  12:32:14, 20 Dec 2026 中国标准时间 
+
+              Welcome to ANSYS Fluent 2024 R1
+
+              Copyright 1987-2024 ANSYS, Inc. All Rights Reserved.
+              Unauthorized use, distribution or duplication is prohibited.
+              This product is subject to U.S. laws governing export and re-export.
+              For full Legal Notice, see documentation.
+
+Build Time: Nov 22 2023 10:31:01 EST  Build Id: 10184  
+ 
+Connected License Server List:	1055@LOCALHOST
+Host spawning Node 0 on machine "MARTIN-DESKTOP" (win64).
+
+----------------------------------------------------------------------------------
+ID    Hostname        Core  O.S.         PID    Vendor                           
+----------------------------------------------------------------------------------
+n1    MARTIN-DESKTOP  2/16  Windows-x64  18860  Intel(R) Core(TM) i5-14490F      
+n0*   MARTIN-DESKTOP  1/16  Windows-x64  17660  Intel(R) Core(TM) i5-14490F      
+host  MARTIN-DESKTOP        Windows-x64  6644   Intel(R) Core(TM) i5-14490F      
+
+MPI Option Selected: intel
+Selected system interconnect: default
+----------------------------------------------------------------------------------
+
+Cleanup script file is C:\\Users\\martin\\AppData\\Local\\Temp\\plate241_h1m4_f7o\\refined\\G1\\cleanup-fluent-MARTIN-DESKTOP-6644.bat
+
+Reading journal file convert.jou...
+
+> /file/read-mesh G1.msh
+
+Reading "G1.msh"...
+
+3D mesh
+nodes: 169398
+faces: 261730
+cells: 59636
+generating pointers...done.
+extracting boundary entities...
+ moved 165552 nodes from interior zone to zone 24.
+ 165552 boundary nodes.
+ 165644 boundary faces.
+ 7 boundary face zones.
+done.
+generating cells...done.
+
+changed type of interior-fluid_in_header-fluid_in_port to internal.
+empty zone internal-33 deleted.
+changed type of interior-fluid_channel-fluid_in_header to internal.
+empty zone internal-34 deleted.
+changed type of interior-fluid_out_header-fluid_out_port to internal.
+empty zone internal-35 deleted.
+changed type of interior-fluid_channel-fluid_out_header to internal.
+empty zone internal-36 deleted.
+created node-31 to hold 1365 interior nodes of fluid_in_port.
+created node-30 to hold 467 interior nodes of fluid_in_header.
+created node-29 to hold 1365 interior nodes of fluid_out_port.
+rezoned 416 interior faces and 0 interior nodes.
+analyzing boundary connectivity...done.
+
+
+> /file/write-mesh G1.msh.h5
+Writing "G1.msh.h5" ...
+writing 6 node zones
+writing 0 edge zones 
+writing 16 face zones 
+writing 5 cell zones 
+writing boundary layer flags
+done.
+> /exit yes
+Auto-Transcript Stop Time:  12:32:26, 20 Dec 2026 中国标准时间 
+Total Transcript Time: 0 Minute 12 Second.
+
+Automatic transcript closed.

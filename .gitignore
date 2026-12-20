@@ -1,0 +1,10 @@
+# Local backup workspace and transient files
+.github_backup/
+**/__pycache__/
+**/*.pyc
+**/packages/
+**/.deps/
+**/libudf/
+**/plate_files/
+**/diagnostics/
+**/replay/

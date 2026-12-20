@@ -1,0 +1,7 @@
+/file/set-tui-version "24.1"
+/file/read-case G1.msh.h5
+/mesh/check
+/mesh/quality
+/define/boundary-conditions/list-zones
+(display (file-exists? "G1.msh.h5"))
+/exit yes
