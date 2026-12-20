@@ -1,0 +1,18 @@
+{
+  "max_field_change": {
+    "P": 0.0,
+    "U": 0.0,
+    "V": 0.0,
+    "W": 0.0
+  },
+  "cells": 352372,
+  "mass_in": 0.015000000000000024,
+  "mass_out": 0.014994879744076605,
+  "imbalance_pct": 0.0341350394894579,
+  "heater_faces": 107424,
+  "heater_area_m2": 0.0289872,
+  "heat_W": 2599.9999999997285,
+  "temperature_K": 287.14,
+  "vapor_fraction": 0,
+  "flow_time_s": 0
+}
