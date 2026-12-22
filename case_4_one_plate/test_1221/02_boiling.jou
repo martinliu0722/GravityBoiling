@@ -1,11 +1,29 @@
+; =============================================================================
+; G2 transient VOF (PISO, 100 adaptive time steps)
+;
+; ANSYS Fluent 2024 R1, 3ddp, 4 cores
+; Inputs: steady.cas.h5, steady.dat.h5 and udf/
+; Outputs: piso_start and piso_100 case and data files
+; Monitors: vapor volume, outlet mass flow and heater temperature
+; Run: fluent 3ddp -g -t4 -i 02_boiling.jou
+; =============================================================================
+
 /file/set-tui-version "24.1"
 /file/confirm-overwrite? no
 /file/read-case steady.cas.h5
+
+; -----------------------------------------------------------------------------
+; Allocate 13 UDMs and 2 UDSs, then compile and load the UDFs
+; -----------------------------------------------------------------------------
 /define/models/unsteady-2nd-order? yes
 /define/user-defined/user-defined-memory 13
 /define/user-defined/user-defined-scalars 2 yes no yes "none" "none" yes "none" "none"
 /define/user-defined/compiled-functions compile libudf yes udf/main.c udf/global_functions.c udf/phasechange.c udf/r134a.c udf/timestep.c "" udf/myglobal.h udf/r134a_props_config.h udf/r134a_table.h udf/times.h ""
 /define/user-defined/compiled-functions load libudf
+
+; -----------------------------------------------------------------------------
+; Liquid-primary VOF with body forces and surface tension
+; -----------------------------------------------------------------------------
 /define/models/multiphase/model vof
 /define/models/multiphase/body-force-formulation yes
 /define/materials/change-create r134a-liq r134a-liq yes constant 1245.306401341535 yes constant 1385.0256017690294 yes constant 0.0856804 yes constant 2.22154e-04 yes 102 no yes 298.15 no yes user-defined "smear_diff::libudf" no
@@ -14,21 +32,39 @@
 /define/phases/set-domain-properties/phase-domains/phase-2/material yes r134a-vap
 /define/phases/set-domain-properties/interaction-domain/forces/surface-tension/sfc-tension-coeff yes constant 0.0094
 /define/phases/set-domain-properties/interaction-domain/forces/surface-tension/sfc-modeling? yes
+
+; -----------------------------------------------------------------------------
+; Hook mass and energy sources and both UDS sources
+; -----------------------------------------------------------------------------
 /define/boundary-conditions/set/fluid fluid () mixture sources? yes source-terms 0 0 0 1 no yes "liq_enrg_src::libudf" 1 no yes "smear_src_evap::libudf" 1 no yes "smear_src_cond::libudf" quit
 /define/boundary-conditions/set/fluid fluid () phase-1 sources? yes source-terms 1 no yes "liq_src::libudf" quit
 /define/boundary-conditions/set/fluid fluid () phase-2 sources? yes source-terms 1 no yes "vap_src::libudf" quit
+
+; -----------------------------------------------------------------------------
+; Pure liquid inlet and vapor backflow at the pressure outlet
+; Apply uniform heat flux to the heater
+; -----------------------------------------------------------------------------
 /define/boundary-conditions/set/mass-flow-inlet inlet () mixture t0 no 287.2 quit
 /define/boundary-conditions/set/mass-flow-inlet inlet () phase-1 mass-flow no 0.007926495 quit
 /define/boundary-conditions/set/mass-flow-inlet inlet () phase-2 mass-flow no 0 quit
 /define/boundary-conditions/set/pressure-outlet outlet () mixture t0 no 284.14 gauge-pressure no -42960.784 quit
 /define/boundary-conditions/set/pressure-outlet outlet () phase-2 volume-fraction no 1 quit
 /define/boundary-conditions/set/wall heater () mixture heat-flux no 35769.03624 quit
+
+; -----------------------------------------------------------------------------
+; Register UDF callbacks
+; -----------------------------------------------------------------------------
 (rpsetvar 'udf/init-fcns '("patch::libudf"))
 (rpsetvar 'udf/adjust-fcns '("adjust::libudf"))
 (rpsetvar 'udf/execute-at-end-fcns '("run_at_end::libudf"))
 (rpsetvar 'udf/write-hdf-data-fcns '("write_structs_data::libudf"))
 (rpsetvar 'udf/read-hdf-data-fcns '("read_structs_data::libudf"))
 (rpsetvar 'udf/deltat-fcn "mydeltat::libudf")
+
+; -----------------------------------------------------------------------------
+; PISO, discretization and residual targets
+; Allow up to 20 iterations per time step
+; -----------------------------------------------------------------------------
 /solve/set/p-v-coupling 22
 /solve/set/discretization-scheme/pressure 14
 /solve/set/discretization-scheme/mom 1
@@ -39,6 +75,10 @@
 /solve/set/transient-controls/udf-based-time-stepping yes "mydeltat::libudf"
 /solve/set/transient-controls/max-iterations-per-time-step 20
 /solve/set/transient-controls/number-of-time-steps 100
+
+; -----------------------------------------------------------------------------
+; Monitor vapor volume, outlet mass flow and mean heater temperature
+; -----------------------------------------------------------------------------
 /solve/report-definitions/add vap-volume volume-integral field phase-2 vof zone-names fluid () q
 /solve/report-definitions/add outlet-massflux flux-massflow zone-names outlet () q
 /solve/report-definitions/add heatwall-tavg surface-areaavg field mixture temperature surface-names heater () q
@@ -48,9 +88,18 @@
 /solve/report-files/add vap-volume-rfile report-defs vap-volume () file-name "vap-volume-rfile.out" frequency 1 q
 /solve/report-files/add outlet-massflux-rfile report-defs outlet-massflux () file-name "outlet-massflux-rfile.out" frequency 1 q
 /solve/report-files/add heating-temp-rfile report-defs heatwall-tavg () file-name "heating-temp-rfile.out" frequency 1 q
+
+; -----------------------------------------------------------------------------
+; Save data every 1 ms of flow time
+; -----------------------------------------------------------------------------
 /file/auto-save/save-data-file-every/flow-time
 /file/auto-save/data-frequency 0.001
 /file/auto-save/root-name "boiling_case_4_test_1221"
+
+; -----------------------------------------------------------------------------
+; Load the steady field and initialize saturation properties
+; Set the initial time step to 2e-5 s. mydeltat controls the actual step.
+; -----------------------------------------------------------------------------
 /solve/initialize/set-defaults/mixture/temperature 287.2
 /solve/initialize/initialize-flow
 /file/read-data steady.dat.h5
@@ -58,6 +107,10 @@
 (rpsetvar 'time/adaptive/dt-method 1)
 (rpsetvar 'physical-time-step 2e-5)
 (rpsetvar 'physical-time-step-m1 2e-5)
+
+; -----------------------------------------------------------------------------
+; Save the initial state, advance 100 steps and save the final state
+; -----------------------------------------------------------------------------
 /file/write-case-data piso_start.cas.h5
 /solve/dual-time-iterate 100 20
 /file/write-case-data piso_100.cas.h5
