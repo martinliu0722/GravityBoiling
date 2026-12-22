@@ -1,0 +1,70 @@
+; B100_CFL1   |   Fluent 2024 R1   |   cold SIMPLE preflow
+; Run from package root: fluent 3ddp -g -t10 -wait -i 01_steady.jou
+; The mesh case already contains the coupled ribs and both 0.2 mm shells.
+; 300 iterations produce a starting field; check residuals before interpretation.
+/file/set-tui-version "24.1"
+/file/confirm-overwrite? no
+/file/read-case mesh/B100_shell.cas.h5
+
+; -----------------------------------------------------------------------------
+; Laminar flow with energy and gravity along -Z
+; -----------------------------------------------------------------------------
+/define/models/solver/pressure-based yes
+/define/models/unsteady-2nd-order? no
+/define/boundary-conditions/set/wall heater heater_rib () heat-flux no 0 quit
+/define/models/viscous/laminar? yes
+/define/operating-conditions/operating-pressure 480000
+/define/operating-conditions/gravity yes 0 0 -9.81
+
+; -----------------------------------------------------------------------------
+; Constant R134a vapor and liquid properties
+; Density, specific heat, conductivity, viscosity, molecular weight
+; -----------------------------------------------------------------------------
+/define/materials/change-create air r134a-vap yes constant 23.356242873150087 yes constant 969.1065984443067 yes constant 0.012812 yes constant 1.12699e-05 yes 102 no no no
+/define/materials/change-create air r134a-liq yes constant 1245.306401341535 yes constant 1385.0256017690294 yes constant 0.0856804 yes constant 2.22154e-04 yes 102 no no no
+
+; -----------------------------------------------------------------------------
+; Mass-flow inlet and pressure outlet
+; -----------------------------------------------------------------------------
+/define/boundary-conditions/fluid fluid yes r134a-liq no no no no 0 no 0 no 0 no 0 no 0 no 0 no no no no
+/define/boundary-conditions/zone-type inlet mass-flow-inlet
+/define/boundary-conditions/set/mass-flow-inlet inlet () mass-flow no 0.007926495 quit
+/define/boundary-conditions/set/mass-flow-inlet inlet () t0 no 287.2 quit
+/define/boundary-conditions/set/pressure-outlet outlet () gauge no 0 quit
+/define/boundary-conditions/set/pressure-outlet outlet () t0 no 284.14 q
+
+; -----------------------------------------------------------------------------
+; SIMPLE solver, discretization and residual targets
+; -----------------------------------------------------------------------------
+/solve/set/gradient-scheme yes
+/solve/set/p-v-coupling 20
+/solve/set/discretization-scheme/pressure 14
+/solve/set/discretization-scheme/mom 1
+/solve/set/discretization-scheme/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-16 1e-16 1e-16 1e-16 1e-16
+
+; -----------------------------------------------------------------------------
+; Monitor inlet mass flow, outlet velocity and both temperatures
+; -----------------------------------------------------------------------------
+/solve/report-definitions/add outlet-vel-steady surface-areaavg field velocity-magnitude surface-names outlet () q
+/solve/report-files/add outlet-vel-steady-rfile report-defs outlet-vel-steady () file-name "outlet-vel-steady-rfile.out" frequency 1 q
+/solve/report-definitions/add outlet-temp-steady surface-areaavg field temperature surface-names outlet () q
+/solve/report-files/add outlet-temp-steady-rfile report-defs outlet-temp-steady () file-name "outlet-temp-steady-rfile.out" frequency 1 q
+/solve/report-definitions/add inlet-temp-steady surface-areaavg field temperature surface-names inlet () q
+/solve/report-files/add inlet-temp-steady-rfile report-defs inlet-temp-steady () file-name "inlet-temp-steady-rfile.out" frequency 1 q
+/solve/report-definitions/add mass-flow-steady surface-massflowrate surface-names inlet () q
+/solve/report-files/add mass-flow-steady-rfile report-defs mass-flow-steady () file-name "mass-flow-steady-rfile.out" frequency 1 q
+
+; -----------------------------------------------------------------------------
+; Initialize, run 300 iterations and save case and data
+; -----------------------------------------------------------------------------
+/solve/set/number-of-iterations 300
+/solve/initialize/set-defaults/temperature 287.2
+/solve/initialize/initialize-flow
+/file/write-case-data cold_init.cas.h5
+/solve/iterate 300
+/file/write-case-data "steady.cas.h5"
+/exit yes
+
+
+

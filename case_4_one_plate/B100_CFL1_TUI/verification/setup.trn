@@ -1,0 +1,569 @@
+Auto-Transcript Start Time:  07:42:23, 23 Dec 2026 中国标准时间 
+Current Directory: "<audit>\final"
+
+              Welcome to ANSYS Fluent 2024 R1
+
+              Copyright 1987-2024 ANSYS, Inc. All Rights Reserved.
+              Unauthorized use, distribution or duplication is prohibited.
+              This product is subject to U.S. laws governing export and re-export.
+              For full Legal Notice, see documentation.
+
+Build Time: Nov 22 2023 10:31:01 EST  Build Id: 10184  
+ 
+Connected License Server List: <redacted>
+
+*********************************************
+Info: Your license enables 4-way parallel execution.
+For faster simulations, please start the application with the appropriate parallel options.
+*********************************************
+
+Host spawning Node 0 on machine "<host>" (win64).
+
+----------------------------------------------------------------------------------
+ID    Hostname        Core  O.S.         PID    Vendor                           
+----------------------------------------------------------------------------------
+n0    <host>  1/16  Windows-x64  54812  Intel(R) Core(TM) i5-14490F      
+host  <host>        Windows-x64  39008  Intel(R) Core(TM) i5-14490F      
+
+MPI Option Selected: intel
+----------------------------------------------------------------------------------
+
+Cleanup script file is <audit>\\final\\cleanup-fluent-<host>-39008.bat
+
+Reading journal file 02_boiling.jou...
+
+> ; B100_CFL1 | Fluent 24.1 | PISO / explicit VOF | run from udf/ after 01_steady.jou
+; Load the new steady field, set up UDF controls and save t=0 without advancing.
+/file/set-tui-version "24.1"
+
+> /file/set-batch-options no yes yes
+
+> /file/confirm-overwrite? no
+
+> /file/read-case ../steady.cas.h5
+Fast-loading "D:\ANSYS Inc\v241\fluent\fluent24.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+<host> is already loaded (86.3243).                       Process affinity not being set.
+
+Reading from <host>:"<audit>\final\../steady.cas.h5" in NODE0 mode ...
+  Reading mesh ...
+      633338 cells,     4 cell zones ...
+         453980 hexahedral cells,  zone id: 10
+          94752 hexahedral cells,  zone id: 34
+          68814 hexahedral cells,  zone id: 4
+          15792 hexahedral cells,  zone id: 12
+     2300135 faces,    22 face zones ...
+          15792 quadrilateral wall faces,  zone id: 11
+          68814 quadrilateral wall faces,  zone id: 3
+        1189522 quadrilateral interior faces,  zone id: 5
+            476 quadrilateral mass-flow-inlet faces,  zone id: 17
+            476 quadrilateral pressure-outlet faces,  zone id: 18
+          68544 quadrilateral wall faces,  zone id: 19
+           5157 quadrilateral wall faces,  zone id: 20
+           3072 quadrilateral wall faces,  zone id: 21
+           5157 quadrilateral wall faces,  zone id: 22
+           3072 quadrilateral wall faces,  zone id: 23
+          68814 quadrilateral wall faces,  zone id: 33
+          68814 quadrilateral wall faces,  zone id: 25
+          15792 quadrilateral wall faces,  zone id: 35
+          15792 quadrilateral wall faces,  zone id: 24
+          15792 quadrilateral 
+wal  Reading Shell Flags ...
+l faces,  zone   Done.
+id: 36
+         190068 quadrilateral wall faces,  zone id: 37
+         190068 quadrilateral wall faces,  zone id: 2
+         173430 quadrilateral interior faces,  zone id: 38
+         121196 quadrilateral interior faces,  zone id: 6
+          32864 quadrilateral wall faces,  zone id: 8
+          15745 quadrilateral interior faces,  zone id: 13
+          31678 quadrilateral wall faces,  zone id: 15
+      905660 nodes,     1 node zone  ...
+Warning: reading 10 partition grid onto 1 compute node machine.
+         Combining every 10 partitions.
+  Done.
+
+
+Building...
+     mesh
+  Reading Shell Flags ...
+  Done.
+
+     materials,
+     interface,
+     domains,
+	mixture
+     zones,
+	interior-ribs
+	rib_bottom
+	heater_rib
+	heater
+	wall-fluid_in_port
+	wall-fluid_in_header
+	wall-fluid_out_port
+	wall-fluid_out_header
+	channel_wall
+	outlet
+	interior-fluid
+	fluid_rib
+	fluid_rib-shadow
+	inlet
+	ribs
+	fluid
+	shell conduction zones,
+		wall 33, thickness = 0.0002, material = aluminum, heat generation rate = constant (0).
+		wall 35, thickness = 0.0002, material = aluminum, heat generation rate = constant (0).
+Updating shell metrics...done.
+
+Shell junction connectivity...done
+
+     parallel,
+Done.
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Allocate 13 UDMs and 2 UDSs, then compile and load the UDFs
+; -----------------------------------------------------------------------------
+/define/boundary-conditions/set/wall heater heater_rib () heat-flux no 25066.492635626 quit
+Shell conduction model settings already available for heater_rib. To modify the settings use define/models/shell-conduction/settings menu.
+ To modify shell conduction model settings use define/models/shell-conduction/settings menu.Shell conduction model settings already available for heater. To modify the settings use define/models/shell-conduction/settings menu.
+ To modify shell conduction model settings use define/models/shell-conduction/settings menu.
+> /define/models/unsteady-2nd-order? yes
+Information: Report File(s) outlet-vel-steady-rfile, outlet-temp-steady-rfile, inlet-temp-steady-rfile, mass-flow-steady-rfile updated to get data every time-step.
+
+> /define/user-defined/user-defined-memory 13
+
+> /define/user-defined/user-defined-scalars 2 yes no yes Solution zones:(10)
+"none" "none" yes Solution zones:(10)
+"none" "none"
+Material r134a-liq:
+  New property "UDS Diffusivity" has been added.
+  Selecting defined-per-uds method for "UDS Diffusivity" -- data required.
+
+Material r134a-vap:
+  New property "UDS Diffusivity" has been added.
+  Selecting defined-per-uds method for "UDS Diffusivity" -- data required.
+
+Material air:
+  New property "UDS Diffusivity" has been added.
+  Selecting defined-per-uds method for "UDS Diffusivity" -- data required.
+
+
+
+Available material properties or methods have changed.
+Please confirm the property values before continuing.
+
+
+> /define/user-defined/compiled-functions compile 
+libudf yes 
+ Give C-Source file names:
+main.c global_functions.c phasechange.c r134a.c timestep.c start_controls.c ""
+ Give header file names:
+ myglobal.h r134a_props_config.h r134a_table.h times.h ""Copy ".\global_functions.c" to "libudf\\src"
+
+Copy ".\main.c" to "libudf\\src"
+
+Copy ".\phasechange.c" to "libudf\\src"
+
+Copy ".\r134a.c" to "libudf\\src"
+
+Copy ".\start_controls.c" to "libudf\\src"
+
+Copy ".\timestep.c" to "libudf\\src"
+
+Copy ".\myglobal.h" to "libudf\\src"
+
+Copy ".\r134a_props_config.h" to "libudf\\src"
+
+Copy ".\r134a_table.h" to "libudf\\src"
+
+Copy ".\times.h" to "libudf\\src"
+
+Creating user_nt.udf file for 3ddp_host ...
+Creating user_nt.udf file for 3ddp_node ...
+
+Done.
+
+
+> /define/user-defined/compiled-functions load libudf
+
+<host>: Opening library "<audit>\\final\\libudf"...
+Done.
+
+<host>: Opening library "<audit>\\final\\libudf"...
+	udf_load
+	prime_saturation
+	Debug_message
+	patch
+	adjust
+	vap_src
+	liq_src
+	liq_enrg_src
+	smear_diff
+	smear_src_evap
+	smear_src_cond
+	run_at_end
+	mydeltat
+	write_structs_data
+	read_structs_data
+	r134a_props_report
+	set_start_controls
+
+UDF Autorun:
+udf_load
+@R134a: variable saturation = 0
+
+Done.
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Liquid-primary VOF with body forces and surface tension
+; -----------------------------------------------------------------------------
+/define/models/multiphase/model vof
+
+Warning: Second order time discretization not available with explicit VOF.
+         Switching to first order time discretization.
+
+Material r134a-liq:
+  New property "Standard State Enthalpy" has been added.
+  Selecting constant method for "Standard State Enthalpy" -- data required.
+
+Material r134a-vap:
+  New property "Standard State Enthalpy" has been added.
+  Selecting constant method for "Standard State Enthalpy" -- data required.
+
+Material air:
+  New property "Standard State Enthalpy" has been added.
+  Selecting constant method for "Standard State Enthalpy" -- data required.
+Changing Discretization Scheme for Volume Fraction to Geo-Reconstruct
+
+
+Available material properties or methods have changed.
+Please confirm the property values before continuing.
+
+
+> /define/models/multiphase/body-force-formulation yes
+
+> /define/materials/change-create r134a-liq r134a-liq r134a-liq is a fluid
+yes 
+Density
+constant 1245.306401341535 
+yes 
+Cp (Specific Heat)
+constant 1385.0256017690294 
+yes 
+Thermal Conductivity
+constant 0.0856804 
+yes 
+Viscosity
+constant 2.22154e-04 
+yes 
+Molecular Weight
+method is constant
+102 
+no yes 
+Reference Temperature
+method is constant
+298.15 
+no yes 
+UDS Diffusivity
+user-defined "smear_diff::libudf"
+ no
+
+> /define/materials/change-create r134a-vap r134a-vap r134a-vap is a fluid
+yes 
+Density
+constant 23.356242873150087 
+yes 
+Cp (Specific Heat)
+constant 969.1065984443067 
+yes 
+Thermal Conductivity
+constant 0.012812 
+yes 
+Viscosity
+constant 1.12699e-05 
+yes 
+Molecular Weight
+method is constant
+102 
+no yes 
+Reference Temperature
+method is constant
+298.15 
+no yes 
+UDS Diffusivity
+user-defined "smear_diff::libudf"
+ no
+
+> /define/phases/set-domain-properties/phase-domains/phase-1/material yes r134a-liq
+
+> /define/phases/set-domain-properties/phase-domains/phase-2/material yes r134a-vap
+
+> /define/phases/set-domain-properties/interaction-domain/forces/surface-tension/sfc-tension-coeff yes 
+phase-2-phase-1:
+constant 0.0094
+
+> /define/phases/set-domain-properties/interaction-domain/forces/surface-tension/sfc-modeling? yes
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Hook mass and energy sources and both UDS sources
+; -----------------------------------------------------------------------------
+/define/boundary-conditions/set/fluid fluid ()(mixture phase-2 phase-1)
+ mixture sources? yes source-terms 0 0 0 1 no yes "liq_enrg_src::libudf" 1 no yes "smear_src_evap::libudf" 1 no yes "smear_src_cond::libudf" quit
+
+> /define/boundary-conditions/set/fluid fluid ()(mixture phase-2 phase-1)
+ phase-1 sources? yes source-terms 1 no yes "liq_src::libudf" quit
+
+> /define/boundary-conditions/set/fluid fluid ()(mixture phase-2 phase-1)
+ phase-2 sources? yes source-terms 1 no yes "vap_src::libudf" quit
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Pure liquid inlet and pure liquid backflow at the pressure outlet
+; -----------------------------------------------------------------------------
+/define/boundary-conditions/set/mass-flow-inlet inlet ()(mixture phase-2 phase-1)
+ mixture t0 no 287.2 quit
+
+> /define/boundary-conditions/set/mass-flow-inlet inlet ()(mixture phase-2 phase-1)
+ phase-1 mass-flow no 0.007926495 quit
+
+> /define/boundary-conditions/set/mass-flow-inlet inlet ()(mixture phase-2 phase-1)
+ phase-2 mass-flow no 0 quit
+
+> /define/boundary-conditions/set/pressure-outlet outlet ()(mixture phase-2 phase-1)
+ mixture t0 no 284.14 gauge-pressure no 0 quit
+
+> /define/boundary-conditions/set/pressure-outlet outlet ()(mixture phase-2 phase-1)
+ phase-2 volume-fraction no 0 quit
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Register UDF callbacks
+; -----------------------------------------------------------------------------
+/define/user-defined/function-hooks/initialization "patch::libudf" ""
+
+> /define/user-defined/function-hooks/adjust "adjust::libudf" ""
+
+> /define/user-defined/function-hooks/execute-at-end "run_at_end::libudf" ""
+
+> /define/user-defined/function-hooks/write-data "write_structs_data::libudf" ""
+
+> /define/user-defined/function-hooks/read-data "read_structs_data::libudf" ""
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; PISO, discretization and residual targets
+; Allow up to 20 iterations per time step
+; -----------------------------------------------------------------------------
+/solve/set/p-v-coupling 22
+
+> /solve/set/discretization-scheme/pressure 14
+
+> /solve/set/discretization-scheme/mom 1
+
+> /solve/set/discretization-scheme/mp 16
+
+> /solve/set/discretization-scheme/uds 1
+
+> /solve/set/gradient-scheme  Options:
+ Green-Gauss Cell-Based 
+ Green-Gauss Node-Based 
+ Least-Squares Cell-Based Default 
+yes
+
+> /solve/monitors/residual/convergence-criteria 1e-3 1e-5 1e-5 1e-5 1e-8 1e-3 1e-3
+
+> /solve/set/transient-controls/time-step-size 2e-5
+
+> /solve/set/transient-controls/udf-based-time-stepping yes "mydeltat::libudf"
+
+> /solve/set/transient-controls/max-iterations-per-time-step 20
+
+> /solve/set/transient-controls/number-of-time-steps 100000000
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Monitor vapor volume, outlet mass flow and mean heater temperature
+; -----------------------------------------------------------------------------
+/solve/report-definitions/add vap-volume volume-integral field phase-2 vof zone-names fluid () q
+
+> /solve/report-definitions/add outlet-massflux flux-massflow zone-names outlet () q
+
+> /solve/report-definitions/add heatwall-tavg surface-areaavg field mixture temperature surface-names heater () q
+
+> /solve/report-definitions/add cover-tavg surface-areaavg field mixture temperature surface-names heater heater_rib () q
+
+> /solve/report-files/add cover-temp-rfile report-defs cover-tavg () file-name "cover-temp-rfile.out" frequency 1 q
+
+> /solve/report-plots/add vap-volume-plo report-defs vap-volume () q
+
+> /solve/report-plots/add outlet-massflux-plo report-defs outlet-massflux () q
+
+> /solve/report-plots/add heatwall-tavg-plo report-defs heatwall-tavg () q
+
+> /solve/report-files/add vap-volume-rfile report-defs vap-volume () file-name "vap-volume-rfile.out" frequency 1 q
+
+> /solve/report-files/add outlet-massflux-rfile report-defs outlet-massflux () file-name "outlet-massflux-rfile.out" frequency 1 q
+
+> /solve/report-files/add heating-temp-rfile report-defs heatwall-tavg () file-name "heating-temp-rfile.out" frequency 1 q
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Save data every 50 ms of flow time
+; -----------------------------------------------------------------------------
+/file/auto-save/save-data-file-every/flow-time
+
+> /file/auto-save/data-frequency 0.05
+
+> /file/auto-save/root-name "B100_480kPa"
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Load the steady field and initialize saturation properties
+; Set the initial time step to 2e-5 s. mydeltat controls the actual step.
+; -----------------------------------------------------------------------------
+/solve/initialize/set-defaults/mixture/temperature 287.2
+
+> /solve/initialize/initialize-flow
+Times initialized successfully with dt=0.100000.
+
+> /file/read-data ../steady.dat.h5
+
+Reading from <host>:"<audit>\final\../steady.dat.h5" in NODE0 mode ...
+
+
+  Reading results.
+Warning: user data path "/mydata" is not found in file "../steady.dat.h5"!
+Warning: The time step size (2e-05) in the session did not match the time step size in the data file (1), and has been overwritten by the value from the data file.
+
+Parallel variables...
+Done.
+
+> /define/user-defined/execute-on-demand "prime_saturation::libudf"@sat primed after steady import
+
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+/define/user-defined/execute-on-demand "set_start_controls::libudf"B100 start controls: dt=2e-05, dt_m1=2e-05, max flow time=5
+
+
+> /define/boundary-conditions/list-zones
+  id  name                       type                material              kind
+----  -------------------------  ------------------  --------------------  ----
+  10  fluid                      fluid               r134a-liq             cell
+  34  ribs                       solid               aluminum              cell
+  17  inlet                      mass-flow-inlet                           face
+   2  fluid_rib-shadow           wall                aluminum              face
+  37  fluid_rib                  wall                r134a-liq             face
+   5  interior-fluid             interior                                  face
+  18  outlet                     pressure-outlet                           face
+  19  channel_wall               wall                r134a-liq             face
+  20  wall-fluid_out_header      wall                r134a-liq             face
+  21  wall-fluid_out_port        wall                r134a-liq             face
+  22  wall-fluid_in_header       wall                r134a-liq             face
+  23  wall-fluid_in_port         wall                r134a-liq             face
+  33  heater                     wall                r134a-liq             face
+  35  heater_rib                 wall                aluminum              face
+  36  rib_bottom                 wall                aluminum              face
+  38  interior-ribs              interior                                  face
+
+> /file/write-case-data B100_t0.cas.h5
+
+Writing to <host>:"<audit>\final\B100_t0.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+      633338 cells,     4 zones ...
+     2300135 faces,    22 zones ...
+      905660 nodes,     1 zone  ...
+  Done.
+
+  Writing Shell Flags ...
+  Done.
+Done.
+
+Writing to <host>:"<audit>\final\B100_t0.dat.h5" in NODE0 mode and compression level 1 ...
+  Writing results.
+Done.
+
+> /exit Auto-Transcript Stop Time:  07:44:02, 23 Dec 2026 中国标准时间 
+Total Transcript Time: 1 Minute 39 Second.

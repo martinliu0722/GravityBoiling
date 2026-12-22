@@ -1,0 +1,245 @@
+Auto-Transcript Start Time:  07:44:12, 23 Dec 2026 中国标准时间 
+Current Directory: "<audit>\final"
+
+              Welcome to ANSYS Fluent 2024 R1
+
+              Copyright 1987-2024 ANSYS, Inc. All Rights Reserved.
+              Unauthorized use, distribution or duplication is prohibited.
+              This product is subject to U.S. laws governing export and re-export.
+              For full Legal Notice, see documentation.
+
+Build Time: Nov 22 2023 10:31:01 EST  Build Id: 10184  
+ 
+Connected License Server List: <redacted>
+
+*********************************************
+Info: Your license enables 4-way parallel execution.
+For faster simulations, please start the application with the appropriate parallel options.
+*********************************************
+
+Host spawning Node 0 on machine "<host>" (win64).
+
+----------------------------------------------------------------------------------
+ID    Hostname        Core  O.S.         PID    Vendor                           
+----------------------------------------------------------------------------------
+n0    <host>  1/16  Windows-x64  15520  Intel(R) Core(TM) i5-14490F      
+host  <host>        Windows-x64  50624  Intel(R) Core(TM) i5-14490F      
+
+MPI Option Selected: intel
+----------------------------------------------------------------------------------
+
+Cleanup script file is <audit>\\final\\cleanup-fluent-<host>-50624.bat
+
+Reading journal file reload.jou...
+
+> ; B100_CFL1 | run from udf/ with the library produced by 02_boiling.jou
+/file/set-tui-version "24.1"
+
+> /file/set-batch-options no yes yes
+
+> /file/read-case-data B100_t0.cas.h5
+Fast-loading "D:\ANSYS Inc\v241\fluent\fluent24.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+<host> is already loaded (91.3152).                       Process affinity not being set.
+
+Reading from <host>:"<audit>\final\B100_t0.cas.h5" in NODE0 mode ...
+  Reading mesh ...
+      633338 cells,     4 cell zones ...
+         453980 hexahedral cells,  zone id: 10
+          94752 hexahedral cells,  zone id: 34
+          68814 hexahedral cells,  zone id: 4
+          15792 hexahedral cells,  zone id: 12
+     2300135 faces,    22 face zones ...
+          15792 quadrilateral wall faces,  zone id: 11
+          68814 quadrilateral wall faces,  zone id: 3
+        1189522 quadrilateral interior faces,  zone id: 5
+            476 quadrilateral mass-flow-inlet faces,  zone id: 17
+            476 quadrilateral pressure-outlet faces,  zone id: 18
+          68544 quadrilateral wall faces,  zone id: 19
+           5157 quadrilateral wall faces,  zone id: 20
+           3072 quadrilateral wall faces,  zone id: 21
+           5157 quadrilateral wall faces,  zone id: 22
+           3072 quadrilateral wall faces,  zone id: 23
+          68814 quadrilateral wall faces,  zone id: 33
+          68814 quadrilateral wall faces,  zone id: 25
+          15792 quadrilateral wall
+ f  acReadiesng ,  zone iSheld: l35
+ Flags  ...  
+       1 579 Do2 nquae.
+drilateral wall faces,  zone id: 24
+          15792 quadrilateral wall faces,  zone id: 36
+         190068 quadrilateral wall faces,  zone id: 37
+         190068 quadrilateral wall faces,  zone id: 2
+         173430 quadrilateral interior faces,  zone id: 38
+         121196 quadrilateral interior faces,  zone id: 6
+          32864 quadrilateral wall faces,  zone id: 8
+          15745 quadrilateral interior faces,  zone id: 13
+          31678 quadrilateral wall faces,  zone id: 15
+      905660 nodes,     1 node zone  ...
+  Done.
+
+
+Checking the existence of compiled "libudf" UDF library for current platform.
+If needed will attempt auto-compilation...
+
+ 	 Make sure that UDF source files are in the directory 
+ 	 that contains your case and data files. If you have 
+ 	 an existing libudf directory, please remove this 
+ 	 directory to ensure that latest files are used. 
+  
+
+Will now auto-compile UDF library "libudf".
+Copy ".\global_functions.c" to "<audit>\final\\libudf\\src"
+Copy ".\main.c" to "<audit>\final\\libudf\\src"
+Copy ".\phasechange.c" to "<audit>\final\\libudf\\src"
+Copy ".\r134a.c" to "<audit>\final\\libudf\\src"
+Copy ".\start_controls.c" to "<audit>\final\\libudf\\src"
+Copy ".\timestep.c" to "<audit>\final\\libudf\\src"
+Copy ".\myglobal.h" to "<audit>\final\\libudf\\src"
+Copy ".\r134a_props_config.h" to "<audit>\final\\libudf\\src"
+Copy ".\r134a_table.h" to "<audit>\final\\libudf\\src"
+Copy ".\times.h" to "<audit>\final\\libudf\\src"
+Files udf_names.c and user_nt.udf in 3ddp_host are up-to-date.
+Files udf_names.c and user_nt.udf in 3ddp_node are up-to-date.
+
+Done.
+
+<host>: Opening library "<audit>\\final\\libudf"...
+Done.
+
+<host>: Opening library "<audit>\\final\\libudf"...
+	udf_load
+	prime_saturation
+	Debug_message
+	patch
+	adjust
+	vap_src
+	liq_src
+	liq_enrg_src
+	smear_diff
+	smear_src_evap
+	smear_src_cond
+	run_at_end
+	mydeltat
+	write_structs_data
+	read_structs_data
+	r134a_props_report
+	set_start_controls
+
+UDF Autorun:
+udf_load
+@R134a: variable saturation = 0
+
+Done.
+
+Building...
+     mesh
+  Reading Shell Flags ...
+  Done.
+
+     materials,
+     interface,
+     domains,
+	mixture
+	phase-1
+	phase-2
+	interaction
+     zones,
+	fluid  (phase-1)
+	ribs  (phase-1)
+	inlet  (phase-1)
+	fluid_rib-shadow  (phase-1)
+	fluid_rib  (phase-1)
+	interior-fluid  (phase-1)
+	outlet  (phase-1)
+	channel_wall  (phase-1)
+	wall-fluid_out_header  (phase-1)
+	wall-fluid_out_port  (phase-1)
+	wall-fluid_in_header  (phase-1)
+	wall-fluid_in_port  (phase-1)
+	heater  (phase-1)
+	heater_rib  (phase-1)
+	rib_bottom  (phase-1)
+	interior-ribs  (phase-1)
+	fluid  (phase-2)
+	ribs  (phase-2)
+	inlet  (phase-2)
+	fluid_rib-shadow  (phase-2)
+	fluid_rib  (phase-2)
+	interior-fluid  (phase-2)
+	outlet  (phase-2)
+	channel_wall  (phase-2)
+	wall-fluid_out_header  (phase-2)
+	wall-fluid_out_port  (phase-2)
+	wall-fluid_in_header  (phase-2)
+	wall-fluid_in_port  (phase-2)
+	heater  (phase-2)
+	heater_rib  (phase-2)
+	rib_bottom  (phase-2)
+	interior-ribs  (phase-2)
+	interior-ribs
+	rib_bottom
+	heater_rib
+	heater
+	wall-fluid_in_port
+	wall-fluid_in_header
+	wall-fluid_out_port
+	wall-fluid_out_header
+	channel_wall
+	outlet
+	interior-fluid
+	fluid_rib
+	fluid_rib-shadow
+	inlet
+	ribs
+	fluid
+	shell conduction zones,
+		wall 33, thickness = 0.0002, material = aluminum, heat generation rate = constant (0).
+		wall 35, thickness = 0.0002, material = aluminum, heat generation rate = constant (0).
+Updating shell metrics...done.
+
+Shell junction connectivity...done
+
+     parallel,
+Done.
+
+Reading from <host>:"<audit>\final\B100_t0.dat.h5" in NODE0 mode ...
+
+
+  Reading results.
+Parallel variables...
+Done.
+
+> /define/user-defined/execute-on-demand "set_start_controls::libudf"B100 start controls: dt=2e-05, dt_m1=2e-05, max flow time=5
+
+
+> /file/auto-save/save-data-file-every/flow-time
+
+> /file/auto-save/data-frequency 0.05
+
+> /file/auto-save/root-name "B100_480kPa"
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> /file/write-case reload.cas.h5
+
+Writing to <host>:"<audit>\final\reload.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+      633338 cells,     4 zones ...
+     2300135 faces,    22 zones ...
+      905660 nodes,     1 zone  ...
+  Done.
+
+  Writing Shell Flags ...
+  Done.
+Done.
+
+> /exit Auto-Transcript Stop Time:  07:45:10, 23 Dec 2026 中国标准时间 
+Total Transcript Time: 0 Minute 58 Second.

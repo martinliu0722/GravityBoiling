@@ -1,0 +1,34 @@
+{
+  "B100_rebuilt": {
+    "flow/scheme": 24.0,
+    "operating-pressure": 101325.0,
+    "max-flow-time": -1.0,
+    "physical-time-step": 1.0,
+    "flow-time": 0.0,
+    "cells": 548732
+  },
+  "preflight": {
+    "flow/scheme": 20.0,
+    "operating-pressure": 480000.0,
+    "max-flow-time": -1.0,
+    "physical-time-step": 1.0,
+    "flow-time": 0.0,
+    "cells": 633338
+  },
+  "final/reload": {
+    "flow/scheme": 22.0,
+    "operating-pressure": 480000.0,
+    "max-flow-time": 5.0,
+    "physical-time-step": 2e-05,
+    "flow-time": 0.0,
+    "cells": 633338
+  },
+  "B100_expanded": {
+    "flow/scheme": 24.0,
+    "operating-pressure": 101325.0,
+    "max-flow-time": -1.0,
+    "physical-time-step": 1.0,
+    "flow-time": 0.0,
+    "cells": 633338
+  }
+}

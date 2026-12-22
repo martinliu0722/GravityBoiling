@@ -1,0 +1,431 @@
+Auto-Transcript Start Time:  07:43:29, 23 Dec 2026 中国标准时间 
+Current Directory: "<audit>"
+
+              Welcome to ANSYS Fluent 2024 R1
+
+              Copyright 1987-2024 ANSYS, Inc. All Rights Reserved.
+              Unauthorized use, distribution or duplication is prohibited.
+              This product is subject to U.S. laws governing export and re-export.
+              For full Legal Notice, see documentation.
+
+Build Time: Nov 22 2023 10:31:01 EST  Build Id: 10184  
+ 
+Connected License Server List: <redacted>
+
+*********************************************
+Info: Your license enables 4-way parallel execution.
+For faster simulations, please start the application with the appropriate parallel options.
+*********************************************
+
+Host spawning Node 0 on machine "<host>" (win64).
+
+----------------------------------------------------------------------------------
+ID    Hostname        Core  O.S.         PID    Vendor                           
+----------------------------------------------------------------------------------
+n0    <host>  1/16  Windows-x64  45752  Intel(R) Core(TM) i5-14490F      
+host  <host>        Windows-x64  55496  Intel(R) Core(TM) i5-14490F      
+
+MPI Option Selected: intel
+----------------------------------------------------------------------------------
+
+Cleanup script file is <audit>\\cleanup-fluent-<host>-55496.bat
+
+Reading journal file preflight.jou...
+
+> ; Optional rebuild from the bare mesh in a clean copy.
+; Keep the packaged B100_shell.cas.h5 intact. Substitute the rebuilt file
+; in 01_steady.jou only if you want to use this alternative mesh import.
+/file/set-tui-version "24.1"
+
+> /file/set-batch-options no yes yes
+
+> /file/read-case mesh/B100_H30.msh.h5
+Fast-loading "D:\ANSYS Inc\v241\fluent\fluent24.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+<host> is already loaded (96.8029).                       Process affinity not being set.
+
+Reading from <host>:"<audit>\mesh/B100_H30.msh.h5" in NODE0 mode ...
+  Reading mesh ...
+      548732 cells,     2 cell zones ...
+         453980 hexahedral cells,  zone id: 10
+          94752 hexahedral cells,  zone id: 34
+     1739372 faces,    13 face zones ...
+         173430 quadrilateral interior faces,  zone id: 38
+         190068 quadrilateral wall faces,  zone id: 37
+          15792 quadrilateral wall faces,  zone id: 36
+          15792 quadrilateral wall faces,  zone id: 35
+          68814 quadrilateral wall faces,  zone id: 33
+           3072 quadrilateral wall faces,  zone id: 23
+           5157 quadrilateral wall faces,  zone id: 22
+           3072 quadrilateral wall faces,  zone id: 21
+           5157 quadrilateral wall faces,  zone id: 20
+          68544 quadrilateral wall faces,  zone id: 19
+            476 quadrilateral pressure-outlet faces,  zone id: 18
+            476 quadrilateral velocity-inlet faces,  zone id: 17
+        1189522 quadrilateral interior faces,  zone id: 5
+      642600 nodes,     2 node zones ...
+
+Building...
+     mesh
+     materials,
+     interface,
+     domains,
+     zones,
+	fluid_rib-shadow
+	interior-ribs
+	fluid_rib
+	rib_bottom
+	heater_rib
+	heater
+	wall-fluid_in_port
+	wall-fluid_in_header
+	wall-fluid_out_port
+	wall-fluid_out_header
+	channel_wall
+	outlet
+	inlet
+	interior-fluid
+	fluid
+	ribs
+     surfaces,
+     parallel,
+Done.
+
+> /mesh/check
+
+ Domain Extents:
+   x-coordinate: min (m) = -7.860000e-03, max (m) = 6.898600e-01
+   y-coordinate: min (m) = 0.000000e+00, max (m) = 3.000000e-02
+   z-coordinate: min (m) = -6.200000e-02, max (m) = 0.000000e+00
+ Volume statistics:
+   minimum volume (m3): 4.922222e-12
+   maximum volume (m3): 4.320234e-10
+     total volume (m3): 7.233602e-05
+ Face area statistics:
+   minimum face area (m2): 9.844444e-09
+   maximum face area (m2): 1.097125e-06
+ Checking mesh............................
+Done.
+ 
+> /mesh/quality
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  9.99876e-01 cell 419411 on zone 10 (ID: 406157 on partition: 0) at location ( 6.76750e-01,  1.02500e-03, -2.42539e-02)
+
+Maximum Aspect Ratio =  2.05244e+01 cell 277848 on zone 10 (ID: 402415 on partition: 0) at location ( 6.72000e-01,  1.02500e-03, -6.19500e-02)
+
+> /define/models/energy yes no no no yes
+
+> /define/boundary-conditions/set/wall heater heater_rib () heat-flux no 25066.492635626 quit
+
+> /define/models/shell-conduction/settings heater heater_rib () yes 1 0.0002 aluminum no 0
+
+> /file/write-case B100_rebuilt.cas.h5
+
+Writing to <host>:"<audit>\B100_rebuilt.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+  Done.      548732 cells,     2 zones ...
+     1929440 faces,    14 zones ...
+      800990 nodes,     1 zone  ...
+  Done.
+Done.
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; B100_CFL1   |   Fluent 2024 R1   |   cold SIMPLE preflow
+; Run from package root: fluent 3ddp -g -t10 -wait -i 01_steady.jou
+; The mesh case already contains the coupled ribs and both 0.2 mm shells.
+; 300 iterations produce a starting field; check residuals before interpretation.
+/file/set-tui-version "24.1"
+
+> /file/confirm-overwrite? yes
+
+> /file/read-case mesh/B100_shell.cas.h5
+
+<host> is already loaded (87.9389).                       Process affinity not being set.
+
+       Clearing partially read grid.
+
+Reading from <host>:"<audit>\mesh/B100_shell.cas.h5" in NODE0 mode ...
+  Reading mesh ...
+      633338 cells,     4 cell zones ...
+         453980 hexahedral cells,  zone id: 10
+          94752 hexahedral cells,  zone id: 34
+          68814 hexahedral cells,  zone id: 4
+          15792 hexahedral cells,  zone id: 12
+     2300135 faces,    22 face zones ...
+          15792 quadrilateral wall faces,  zone id: 11
+          68814 quadrilateral wall faces,  zone id: 3
+        1189522 quadrilateral interior faces,  zone id: 5
+            476 quadrilateral velocity-inlet faces,  zone id: 17
+            476 quadrilateral pressure-outlet faces,  zone id: 18
+          68544 quadrilateral wall faces,  zone id: 19
+           5157 quadrilateral wall faces,  zone id: 20
+           3072 quadrilateral wall faces,  zone id: 21
+           5157 quadrilateral wall faces,  zone id: 22
+           3072 quadrilateral wall faces,  zone id: 23
+          68814 quadrilateral wall faces,  zone id: 33
+          68814 quadrilateral wall faces,  zone id: 25
+          15792 quadrilateral wall faces,  zone id: 35
+          15792 quadrilateral wall faces,  zone id: 24
+          15792 quadrilateral
+   Reading walShell l fFlaacgs e...s,  zone
+  id D: 36
+ one .
+       190068 quadrilateral wall faces,  zone id: 37
+         190068 quadrilateral wall faces,  zone id: 2
+         173430 quadrilateral interior faces,  zone id: 38
+         121196 quadrilateral interior faces,  zone id: 6
+          32864 quadrilateral wall faces,  zone id: 8
+          15745 quadrilateral interior faces,  zone id: 13
+          31678 quadrilateral wall faces,  zone id: 15
+      905660 nodes,     1 node zone  ...
+Warning: reading 2 partition grid onto 1 compute node machine.
+         Combining every 2 partitions.
+  Done.
+
+
+Building...
+     mesh
+  Reading Shell Flags ...
+  Done.
+
+     materials,
+     interface,
+     domains,
+	mixture
+     zones,
+	interior-ribs
+	rib_bottom
+	heater_rib
+	heater
+	wall-fluid_in_port
+	wall-fluid_in_header
+	wall-fluid_out_port
+	wall-fluid_out_header
+	channel_wall
+	outlet
+	inlet
+	interior-fluid
+	fluid_rib
+	fluid_rib-shadow
+	ribs
+	fluid
+	shell conduction zones,
+		wall 33, thickness = 0.0002, material = aluminum, heat generation rate = constant (0).
+		wall 35, thickness = 0.0002, material = aluminum, heat generation rate = constant (0).
+Updating shell metrics...done.
+
+Shell junction connectivity...done
+
+     parallel,
+Done.
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Laminar flow with energy and gravity along -Z
+; -----------------------------------------------------------------------------
+/define/models/solver/pressure-based yes
+
+> /define/models/unsteady-2nd-order? no
+
+> /define/boundary-conditions/set/wall heater heater_rib () heat-flux no 0 quit
+Shell conduction model settings already available for heater_rib. To modify the settings use define/models/shell-conduction/settings menu.
+ To modify shell conduction model settings use define/models/shell-conduction/settings menu.Shell conduction model settings already available for heater. To modify the settings use define/models/shell-conduction/settings menu.
+ To modify shell conduction model settings use define/models/shell-conduction/settings menu.
+> /define/models/viscous/laminar? yes
+
+> /define/operating-conditions/operating-pressure 480000
+
+> /define/operating-conditions/gravity yes 0 0 -9.81
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Constant R134a vapor and liquid properties
+; Density, specific heat, conductivity, viscosity, molecular weight
+; -----------------------------------------------------------------------------
+/define/materials/change-create air r134a-vap r134a-vap is a fluid
+yes 
+Density
+constant 23.356242873150087 
+yes 
+Cp (Specific Heat)
+constant 969.1065984443067 
+yes 
+Thermal Conductivity
+constant 0.012812 
+yes 
+Viscosity
+constant 1.12699e-05 
+yes 
+Molecular Weight
+method is constant
+102 
+no no no
+
+> /define/materials/change-create air r134a-liq r134a-liq is a fluid
+yes 
+Density
+constant 1245.306401341535 
+yes 
+Cp (Specific Heat)
+constant 1385.0256017690294 
+yes 
+Thermal Conductivity
+constant 0.0856804 
+yes 
+Viscosity
+constant 2.22154e-04 
+yes 
+Molecular Weight
+method is constant
+102 
+no no no
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Mass-flow inlet and pressure outlet
+; -----------------------------------------------------------------------------
+/define/boundary-conditions/fluid (fluid)
+fluid yes r134a-liq no no no no 0 no 0 no 0 no 0 no 0 no 0 no no no no
+
+> /define/boundary-conditions/zone-type inlet mass-flow-inlet
+
+> /define/boundary-conditions/set/mass-flow-inlet inlet () mass-flow no 0.007926495 quit
+
+> /define/boundary-conditions/set/mass-flow-inlet inlet () t0 no 287.2 quit
+
+> /define/boundary-conditions/set/pressure-outlet outlet () gauge no 0 quit
+
+> /define/boundary-conditions/set/pressure-outlet outlet () t0 no 284.14 q
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; SIMPLE solver, discretization and residual targets
+; -----------------------------------------------------------------------------
+/solve/set/gradient-scheme  Options:
+ Green-Gauss Cell-Based 
+ Green-Gauss Node-Based 
+ Least-Squares Cell-Based Default 
+yes
+
+ Green-Gauss Node-Based will be used
+> /solve/set/p-v-coupling 20
+
+> /solve/set/discretization-scheme/pressure 14
+
+> /solve/set/discretization-scheme/mom 1
+
+> /solve/set/discretization-scheme/temperature 1
+
+> /solve/monitors/residual/convergence-criteria 1e-16 1e-16 1e-16 1e-16 1e-16
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Monitor inlet mass flow, outlet velocity and both temperatures
+; -----------------------------------------------------------------------------
+/solve/report-definitions/add outlet-vel-steady surface-areaavg field velocity-magnitude surface-names outlet () q
+
+> /solve/report-files/add outlet-vel-steady-rfile report-defs outlet-vel-steady () file-name "outlet-vel-steady-rfile.out" frequency 1 q
+
+> /solve/report-definitions/add outlet-temp-steady surface-areaavg field temperature surface-names outlet () q
+
+> /solve/report-files/add outlet-temp-steady-rfile report-defs outlet-temp-steady () file-name "outlet-temp-steady-rfile.out" frequency 1 q
+
+> /solve/report-definitions/add inlet-temp-steady surface-areaavg field temperature surface-names inlet () q
+
+> /solve/report-files/add inlet-temp-steady-rfile report-defs inlet-temp-steady () file-name "inlet-temp-steady-rfile.out" frequency 1 q
+
+> /solve/report-definitions/add mass-flow-steady surface-massflowrate surface-names inlet () q
+
+> /solve/report-files/add mass-flow-steady-rfile report-defs mass-flow-steady () file-name "mass-flow-steady-rfile.out" frequency 1 q
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> ; -----------------------------------------------------------------------------
+; Initialize, run 300 iterations and save case and data
+; -----------------------------------------------------------------------------
+/solve/set/number-of-iterations 300
+
+> /solve/initialize/set-defaults/temperature 287.2
+
+> 
+adjoint/                parallel/               server/
+define/                 parametric-study/       solve/
+display/                plot/                   surface/
+exit                    preferences/            turbo-workflow/
+file/                   print-license-usage     views/
+mesh/                   report/
+
+> /file/write-case preflight.cas.h5
+
+Writing to <host>:"<audit>\preflight.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+      633338 cells,     4 zones ...
+     2300135 faces,    22 zones ...
+      905660 nodes,     1 zone  ...
+  Done.
+
+  Writing Shell Flags ...
+  Done.
+Done.
+
+> /exit Auto-Transcript Stop Time:  07:44:49, 23 Dec 2026 中国标准时间 
+Total Transcript Time: 1 Minute 20 Second.

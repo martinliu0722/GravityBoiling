@@ -1,0 +1,108 @@
+; B100_CFL1 | Fluent 24.1 | PISO / explicit VOF | run from udf/ after 01_steady.jou
+; Load the new steady field, set up UDF controls and save t=0 without advancing.
+/file/set-tui-version "24.1"
+/file/set-batch-options no yes yes
+/file/confirm-overwrite? no
+/file/read-case ../steady.cas.h5
+
+; -----------------------------------------------------------------------------
+; Allocate 13 UDMs and 2 UDSs, then compile and load the UDFs
+; -----------------------------------------------------------------------------
+/define/boundary-conditions/set/wall heater heater_rib () heat-flux no 25066.492635626 quit
+/define/models/unsteady-2nd-order? yes
+/define/user-defined/user-defined-memory 13
+/define/user-defined/user-defined-scalars 2 yes no yes "none" "none" yes "none" "none"
+/define/user-defined/compiled-functions compile libudf yes main.c global_functions.c phasechange.c r134a.c timestep.c start_controls.c "" myglobal.h r134a_props_config.h r134a_table.h times.h ""
+/define/user-defined/compiled-functions load libudf
+
+; -----------------------------------------------------------------------------
+; Liquid-primary VOF with body forces and surface tension
+; -----------------------------------------------------------------------------
+/define/models/multiphase/model vof
+/define/models/multiphase/body-force-formulation yes
+/define/materials/change-create r134a-liq r134a-liq yes constant 1245.306401341535 yes constant 1385.0256017690294 yes constant 0.0856804 yes constant 2.22154e-04 yes 102 no yes 298.15 no yes user-defined "smear_diff::libudf" no
+/define/materials/change-create r134a-vap r134a-vap yes constant 23.356242873150087 yes constant 969.1065984443067 yes constant 0.012812 yes constant 1.12699e-05 yes 102 no yes 298.15 no yes user-defined "smear_diff::libudf" no
+/define/phases/set-domain-properties/phase-domains/phase-1/material yes r134a-liq
+/define/phases/set-domain-properties/phase-domains/phase-2/material yes r134a-vap
+/define/phases/set-domain-properties/interaction-domain/forces/surface-tension/sfc-tension-coeff yes constant 0.0094
+/define/phases/set-domain-properties/interaction-domain/forces/surface-tension/sfc-modeling? yes
+
+; -----------------------------------------------------------------------------
+; Hook mass and energy sources and both UDS sources
+; -----------------------------------------------------------------------------
+/define/boundary-conditions/set/fluid fluid () mixture sources? yes source-terms 0 0 0 1 no yes "liq_enrg_src::libudf" 1 no yes "smear_src_evap::libudf" 1 no yes "smear_src_cond::libudf" quit
+/define/boundary-conditions/set/fluid fluid () phase-1 sources? yes source-terms 1 no yes "liq_src::libudf" quit
+/define/boundary-conditions/set/fluid fluid () phase-2 sources? yes source-terms 1 no yes "vap_src::libudf" quit
+
+; -----------------------------------------------------------------------------
+; Pure liquid inlet and pure liquid backflow at the pressure outlet
+; -----------------------------------------------------------------------------
+/define/boundary-conditions/set/mass-flow-inlet inlet () mixture t0 no 287.2 quit
+/define/boundary-conditions/set/mass-flow-inlet inlet () phase-1 mass-flow no 0.007926495 quit
+/define/boundary-conditions/set/mass-flow-inlet inlet () phase-2 mass-flow no 0 quit
+/define/boundary-conditions/set/pressure-outlet outlet () mixture t0 no 284.14 gauge-pressure no 0 quit
+/define/boundary-conditions/set/pressure-outlet outlet () phase-2 volume-fraction no 0 quit
+
+
+; -----------------------------------------------------------------------------
+; Register UDF callbacks
+; -----------------------------------------------------------------------------
+/define/user-defined/function-hooks/initialization "patch::libudf" ""
+/define/user-defined/function-hooks/adjust "adjust::libudf" ""
+/define/user-defined/function-hooks/execute-at-end "run_at_end::libudf" ""
+/define/user-defined/function-hooks/write-data "write_structs_data::libudf" ""
+/define/user-defined/function-hooks/read-data "read_structs_data::libudf" ""
+
+; -----------------------------------------------------------------------------
+; PISO, discretization and residual targets
+; Allow up to 20 iterations per time step
+; -----------------------------------------------------------------------------
+/solve/set/p-v-coupling 22
+/solve/set/discretization-scheme/pressure 14
+/solve/set/discretization-scheme/mom 1
+/solve/set/discretization-scheme/mp 16
+/solve/set/discretization-scheme/uds 1
+/solve/set/gradient-scheme yes
+/solve/monitors/residual/convergence-criteria 1e-3 1e-5 1e-5 1e-5 1e-8 1e-3 1e-3
+/solve/set/transient-controls/time-step-size 2e-5
+/solve/set/transient-controls/udf-based-time-stepping yes "mydeltat::libudf"
+/solve/set/transient-controls/max-iterations-per-time-step 20
+/solve/set/transient-controls/number-of-time-steps 100000000
+
+; -----------------------------------------------------------------------------
+; Monitor vapor volume, outlet mass flow and mean heater temperature
+; -----------------------------------------------------------------------------
+/solve/report-definitions/add vap-volume volume-integral field phase-2 vof zone-names fluid () q
+/solve/report-definitions/add outlet-massflux flux-massflow zone-names outlet () q
+/solve/report-definitions/add heatwall-tavg surface-areaavg field mixture temperature surface-names heater () q
+/solve/report-definitions/add cover-tavg surface-areaavg field mixture temperature surface-names heater heater_rib () q
+/solve/report-files/add cover-temp-rfile report-defs cover-tavg () file-name "cover-temp-rfile.out" frequency 1 q
+/solve/report-plots/add vap-volume-plo report-defs vap-volume () q
+/solve/report-plots/add outlet-massflux-plo report-defs outlet-massflux () q
+/solve/report-plots/add heatwall-tavg-plo report-defs heatwall-tavg () q
+/solve/report-files/add vap-volume-rfile report-defs vap-volume () file-name "vap-volume-rfile.out" frequency 1 q
+/solve/report-files/add outlet-massflux-rfile report-defs outlet-massflux () file-name "outlet-massflux-rfile.out" frequency 1 q
+/solve/report-files/add heating-temp-rfile report-defs heatwall-tavg () file-name "heating-temp-rfile.out" frequency 1 q
+
+; -----------------------------------------------------------------------------
+; Save data every 50 ms of flow time
+; -----------------------------------------------------------------------------
+/file/auto-save/save-data-file-every/flow-time
+/file/auto-save/data-frequency 0.05
+/file/auto-save/root-name "B100_480kPa"
+
+; -----------------------------------------------------------------------------
+; Load the steady field and initialize saturation properties
+; Set the initial time step to 2e-5 s. mydeltat controls the actual step.
+; -----------------------------------------------------------------------------
+/solve/initialize/set-defaults/mixture/temperature 287.2
+/solve/initialize/initialize-flow
+/file/read-data ../steady.dat.h5
+/define/user-defined/execute-on-demand "prime_saturation::libudf"
+
+; -----------------------------------------------------------------------------
+/define/user-defined/execute-on-demand "set_start_controls::libudf"
+/define/boundary-conditions/list-zones
+/file/write-case-data B100_t0.cas.h5
+/exit yes
+

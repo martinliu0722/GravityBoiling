@@ -1,0 +1,12 @@
+; Optional rebuild from the bare mesh in a clean copy.
+; Keep the packaged B100_shell.cas.h5 intact. Substitute the rebuilt file
+; in 01_steady.jou only if you want to use this alternative mesh import.
+/file/set-tui-version "24.1"
+/file/read-case mesh/B100_H30.msh.h5
+/mesh/check
+/mesh/quality
+/define/models/energy yes no no no yes
+/define/boundary-conditions/set/wall heater heater_rib () heat-flux no 25066.492635626 quit
+/define/models/shell-conduction/settings heater heater_rib () yes 1 0.0002 aluminum no 0
+/file/write-case B100_rebuilt.cas.h5
+/exit yes

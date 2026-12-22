@@ -1,0 +1,12 @@
+; B100_CFL1 | run from udf/ with the library produced by 02_boiling.jou
+/file/set-tui-version "24.1"
+/file/set-batch-options no yes yes
+/file/read-case-data B100_t0.cas.h5
+/define/user-defined/execute-on-demand "set_start_controls::libudf"
+/file/auto-save/save-data-file-every/flow-time
+/file/auto-save/data-frequency 0.05
+/file/auto-save/root-name "B100_480kPa"
+/solve/dual-time-iterate 100000000 20
+/file/write-case-data B100_end.cas.h5
+/exit yes
+
