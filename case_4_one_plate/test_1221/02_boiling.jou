@@ -1,0 +1,64 @@
+/file/set-tui-version "24.1"
+/file/confirm-overwrite? no
+/file/read-case steady.cas.h5
+/define/models/unsteady-2nd-order? yes
+/define/user-defined/user-defined-memory 13
+/define/user-defined/user-defined-scalars 2 yes no yes "none" "none" yes "none" "none"
+/define/user-defined/compiled-functions compile libudf yes udf/fluidprops_sat.c udf/global_cell_scale.c udf/global_clamp_nonneg.c udf/global_get_maxmin.c udf/global_pointers_init.c udf/main.c udf/phasechange_macro_interface.c udf/r134a_props_diag.c udf/times_IO.c udf/times_control_dt.c udf/times_init.c "" udf/fluidprops.h udf/myglobal.h udf/phasechange.h udf/r134a_props_config.h udf/times.h ""
+/define/user-defined/compiled-functions load libudf
+/define/models/multiphase/model vof
+/define/models/multiphase/body-force-formulation yes
+/define/materials/change-create r134a-liq r134a-liq yes constant 1245.306401341535 yes constant 1385.0256017690294 yes constant 0.0856804 yes constant 2.22154e-04 yes 102 no yes 298.15 no yes user-defined "smear_diff::libudf" no
+/define/materials/change-create r134a-vap r134a-vap yes constant 23.356242873150087 yes constant 969.1065984443067 yes constant 0.012812 yes constant 1.12699e-05 yes 102 no yes 298.15 no yes user-defined "smear_diff::libudf" no
+/define/phases/set-domain-properties/phase-domains/phase-1/material yes r134a-liq
+/define/phases/set-domain-properties/phase-domains/phase-2/material yes r134a-vap
+/define/phases/set-domain-properties/interaction-domain/forces/surface-tension/sfc-tension-coeff yes constant 0.0094
+/define/phases/set-domain-properties/interaction-domain/forces/surface-tension/sfc-modeling? yes
+/define/boundary-conditions/set/fluid fluid () mixture sources? yes source-terms 0 0 0 1 no yes "liq_enrg_src::libudf" 1 no yes "smear_src_evap::libudf" 1 no yes "smear_src_cond::libudf" quit
+/define/boundary-conditions/set/fluid fluid () phase-1 sources? yes source-terms 1 no yes "liq_src::libudf" quit
+/define/boundary-conditions/set/fluid fluid () phase-2 sources? yes source-terms 1 no yes "vap_src::libudf" quit
+/define/boundary-conditions/set/mass-flow-inlet inlet () mixture t0 no 287.2 quit
+/define/boundary-conditions/set/mass-flow-inlet inlet () phase-1 mass-flow no 0.007926495 quit
+/define/boundary-conditions/set/mass-flow-inlet inlet () phase-2 mass-flow no 0 quit
+/define/boundary-conditions/set/pressure-outlet outlet () mixture t0 no 284.14 gauge-pressure no -42960.784 quit
+/define/boundary-conditions/set/pressure-outlet outlet () phase-2 volume-fraction no 1 quit
+/define/boundary-conditions/set/wall heater () mixture heat-flux no 35769.03624 quit
+(rpsetvar 'udf/init-fcns '("patch::libudf"))
+(rpsetvar 'udf/adjust-fcns '("adjust::libudf"))
+(rpsetvar 'udf/execute-at-end-fcns '("run_at_end::libudf"))
+(rpsetvar 'udf/write-hdf-data-fcns '("write_structs_data::libudf"))
+(rpsetvar 'udf/read-hdf-data-fcns '("read_structs_data::libudf"))
+(rpsetvar 'udf/deltat-fcn "mydeltat::libudf")
+/solve/set/p-v-coupling 22
+/solve/set/discretization-scheme/pressure 14
+/solve/set/discretization-scheme/mom 1
+/solve/set/discretization-scheme/mp 16
+/solve/set/discretization-scheme/uds 1
+/solve/set/gradient-scheme yes
+/solve/monitors/residual/convergence-criteria 1e-3 1e-5 1e-5 1e-5 1e-8 1e-3 1e-3
+/solve/set/transient-controls/udf-based-time-stepping yes "mydeltat::libudf"
+/solve/set/transient-controls/max-iterations-per-time-step 20
+/solve/set/transient-controls/number-of-time-steps 100
+/solve/report-definitions/add vap-volume volume-integral field phase-2 vof zone-names fluid () q
+/solve/report-definitions/add outlet-massflux flux-massflow zone-names outlet () q
+/solve/report-definitions/add heatwall-tavg surface-areaavg field mixture temperature surface-names heater () q
+/solve/report-plots/add vap-volume-plo report-defs vap-volume () q
+/solve/report-plots/add outlet-massflux-plo report-defs outlet-massflux () q
+/solve/report-plots/add heatwall-tavg-plo report-defs heatwall-tavg () q
+/solve/report-files/add vap-volume-rfile report-defs vap-volume () file-name "vap-volume-rfile.out" frequency 1 q
+/solve/report-files/add outlet-massflux-rfile report-defs outlet-massflux () file-name "outlet-massflux-rfile.out" frequency 1 q
+/solve/report-files/add heating-temp-rfile report-defs heatwall-tavg () file-name "heating-temp-rfile.out" frequency 1 q
+/file/auto-save/save-data-file-every/flow-time
+/file/auto-save/data-frequency 0.001
+/file/auto-save/root-name "boiling_case_4_test_1221"
+/solve/initialize/set-defaults/mixture/temperature 287.2
+/solve/initialize/initialize-flow
+/file/read-data steady.dat.h5
+/define/user-defined/execute-on-demand "prime_saturation::libudf"
+(rpsetvar 'time/adaptive/dt-method 1)
+(rpsetvar 'physical-time-step 2e-5)
+(rpsetvar 'physical-time-step-m1 2e-5)
+/file/write-case-data piso_start.cas.h5
+/solve/dual-time-iterate 100 20
+/file/write-case-data piso_100.cas.h5
+/exit yes

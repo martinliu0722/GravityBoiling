@@ -24,7 +24,7 @@
  * Fluent calculation domain info
  * Check carefully before loading the UDF or you will get a fatal ERROR!
  */
-#define FLUID_ID 1314 /* Fluid zone ID: Case-3_half_plate (was 35 run-machine case-01_test, 51476 case-2_R134a, 894 water) */
+#define FLUID_ID 10 /* Fluid zone ID: Case-3_half_plate (was 35 run-machine case-01_test, 51476 case-2_R134a, 894 water) */
 /*
  * Last config review: 2026-11-28 (FLUID_ID -> 35; LEE_CAP_RATE own-cap ceiling).
  * 2026-12-07: FLUID_ID -> 1314 for Case-3_half_plate (setup_case3_8595.jou).
@@ -104,8 +104,8 @@
  * scales with the interface-band thickness ~ dx*A, so R must be re-calibrated
  * when the mesh changes (R ~ 1/dx).
  */
-#define LEE_Re 100.0         /* evaporation coefficient (1/s), interface AND pure-liquid cells */
-#define LEE_Rc 100.0         /* condensation coefficient (1/s), interface AND pure-vapor cells */
+#define LEE_Re 10.0         /* evaporation coefficient (1/s), interface AND pure-liquid cells */
+#define LEE_Rc 10.0         /* condensation coefficient (1/s), interface AND pure-vapor cells */
 #define LEE_MAX_DALPHA 0.05  /* per-step cap on the own-source vapor VOF change in PURE cells (1.0 disables) */
 
 /*

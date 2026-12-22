@@ -1,0 +1,80 @@
+/file/set-tui-version "24.1"
+/file/confirm-overwrite? no
+/file/read-case G3.msh.h5
+/mesh/check
+/mesh/quality
+/define/models/viscous/laminar yes
+/define/operating-conditions/operating-pressure 480000
+/define/materials/change-create air r134a-liquid yes constant 1245.306401341535 no no yes constant 0.00022214083257399646 no no no yes
+/define/boundary-conditions/zone-type inlet mass-flow-inlet
+/define/boundary-conditions/set/mass-flow-inlet inlet () mass-flow no 0.015 quit
+/define/boundary-conditions/list-zones
+/solve/set/p-v-coupling 20
+/solve/set/discretization-scheme pressure 12
+/solve/set/discretization-scheme mom 1
+/solve/monitors/residual/check-convergence? no no no no
+/solve/report-definitions/add pin surface-areaavg field pressure surface-names inlet () quit
+/solve/report-definitions/add pout surface-areaavg field pressure surface-names outlet () quit
+/solve/report-definitions/add minlet surface-massflowrate surface-names inlet () quit
+/solve/report-definitions/add moutlet surface-massflowrate surface-names outlet () quit
+/solve/report-files/add history report-defs pin pout minlet moutlet () file-name G3.out frequency 1 quit
+/solve/initialize/hyb-initialization
+
+/solve/set/under-relaxation pressure 0.25
+/solve/set/under-relaxation mom 0.35
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/file/write-case-data progress.cas.h5"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/file/write-case-data progress.cas.h5"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/file/write-case-data progress.cas.h5"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/file/write-case-data progress.cas.h5"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+(if (not (file-exists? "accepted.flag")) (ti-menu-load-string "/solve/iterate 100"))
+/file/write-case-data G3.cas.h5
+/exit yes

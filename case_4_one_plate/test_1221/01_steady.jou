@@ -1,0 +1,37 @@
+/file/set-tui-version "24.1"
+/file/confirm-overwrite? no
+/file/read-case G2.msh.h5
+/define/models/solver/pressure-based yes
+/define/models/unsteady-2nd-order? no
+/define/models/energy yes no no no yes
+/define/models/viscous/laminar? yes
+/define/operating-conditions/operating-pressure 480000
+/define/operating-conditions/gravity yes 0 0 -9.81
+/define/materials/change-create air r134a-vap yes constant 23.356242873150087 yes constant 969.1065984443067 yes constant 0.012812 yes constant 1.12699e-05 yes 102 no no no
+/define/materials/change-create air r134a-liq yes constant 1245.306401341535 yes constant 1385.0256017690294 yes constant 0.0856804 yes constant 2.22154e-04 yes 102 no no no
+/define/boundary-conditions/fluid fluid yes r134a-liq no no no no 0 no 0 no 0 no 0 no 0 no 0 no no no no
+/define/boundary-conditions/zone-type inlet mass-flow-inlet
+/define/boundary-conditions/set/mass-flow-inlet inlet () mass-flow no 0.007926495 quit
+/define/boundary-conditions/set/mass-flow-inlet inlet () t0 no 287.2 quit
+/define/boundary-conditions/set/pressure-outlet outlet () gauge no -42960.784 quit
+/define/boundary-conditions/set/pressure-outlet outlet () t0 no 284.14 q
+/solve/set/gradient-scheme yes
+/solve/set/p-v-coupling 24
+/solve/set/discretization-scheme/pressure 14
+/solve/set/discretization-scheme/mom 1
+/solve/set/discretization-scheme/temperature 1
+/solve/monitors/residual/convergence-criteria 1e-4 1e-6 1e-6 1e-6 1e-8
+/solve/report-definitions/add outlet-vel-steady surface-areaavg field velocity-magnitude surface-names outlet () q
+/solve/report-files/add outlet-vel-steady-rfile report-defs outlet-vel-steady () file-name "outlet-vel-steady-rfile.out" frequency 1 q
+/solve/report-definitions/add outlet-temp-steady surface-areaavg field temperature surface-names outlet () q
+/solve/report-files/add outlet-temp-steady-rfile report-defs outlet-temp-steady () file-name "outlet-temp-steady-rfile.out" frequency 1 q
+/solve/report-definitions/add inlet-temp-steady surface-areaavg field temperature surface-names inlet () q
+/solve/report-files/add inlet-temp-steady-rfile report-defs inlet-temp-steady () file-name "inlet-temp-steady-rfile.out" frequency 1 q
+/solve/report-definitions/add mass-flow-steady surface-massflowrate surface-names inlet () q
+/solve/report-files/add mass-flow-steady-rfile report-defs mass-flow-steady () file-name "mass-flow-steady-rfile.out" frequency 1 q
+/solve/set/number-of-iterations 100
+/solve/initialize/set-defaults/temperature 287.2
+/solve/initialize/initialize-flow
+/solve/iterate 100
+/file/write-case-data "steady.cas.h5"
+/exit yes
