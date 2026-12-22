@@ -1,3 +1,0 @@
-/file/read-mesh G3.msh
-/file/write-mesh G3.msh.h5
-/exit yes

@@ -1,2 +1,0 @@
-* -text
-case_4_one_plate/mesh/G5/G5.dat.h5 filter=lfs diff=lfs merge=lfs -text
