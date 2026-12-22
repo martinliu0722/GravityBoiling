@@ -1,38 +1,35 @@
-/* ==================== [3/17] global_cell_scale.c ==================== */
 #include "myglobal.h"
 
-/*
- * Header: myglobal.h
- * Name: global_cell_scale
- * Function: Measures the local cell length scale ONCE (first DEFINE_ADJUST)
- *           and caches it per fluid cell in udm_dxf:
- *               dxf_cell = 2 * min_f |C_CENTROID(cell) - F_CENTROID(face)|
- *           i.e. the full width of the cell along its narrowest direction.
- *
- * Why the narrowest direction:
- * - on the uniform reference mesh every cell has the same width, so every
- *   consumer (smear_diff, CFL, dt_max) reduces to the baseline constant
- *   behavior (regression anchor);
- * - for CFL it is the most conservative direction (narrowest = most dangerous);
- * - the interface normal is unknown, so the minimum width guarantees any
- *   interface orientation is resolved by at least one cell layer.
- *
- * Outputs (globals defined in main.c):
- * - dxf_min_global / dxf_max_global : min/max over all fluid cells (reduced)
- * - dxf_ready : set to 1 on host AND nodes at the end
- *
- * Also prints the P3 mesh health report (@mesh lines, node-0 only) and
- * advisory warnings when the mesh deviates from the calibration assumptions.
- *
- * Parallel notes:
- * - all mesh access is wrapped in #if !RP_HOST;
- * - PRF_GRLOW1/PRF_GRHIGH1 sit inside #if RP_NODE and are reached by every
- *   node (no early return before the reduction), mirroring get_maxmin;
- * - the host copies of dxf_min/max_global are synced by node_to_host_real_1
- *   in DEFINE_ADJUST right after this call (advisory only).
- *
- * Called by: DEFINE_ADJUST(adjust) in main.c, guarded by (!dxf_ready).
- */
+void global_pointers_init(GlobalPointers *gp)
+{
+#if !RP_HOST
+    gp->mix_domain = Get_Domain(1);
+    if (gp->mix_domain == NULL)
+    {
+        Error("global_pointers_init: Get_Domain(1) returned NULL (no fluid mixture domain).");
+    }
+
+    gp->cell_th = Lookup_Thread(gp->mix_domain, FLUID_ID);
+    if (gp->cell_th == NULL)
+    {
+        Error("global_pointers_init: FLUID_ID %d not found; check the fluid cell zone ID in myglobal.h.",
+              FLUID_ID);
+    }
+#endif
+}
+
+real clamp_nonneg(real value, real upper)
+{
+    if (value != value)
+        return 0.0;
+    if (value < 0.0)
+        return 0.0;
+    if (value > upper)
+        return upper;
+    return value;
+}
+
+/* Cell width = twice the minimum centroid-to-face-centroid distance. */
 void global_cell_scale(GlobalPointers *gp)
 {
 #if !RP_HOST
@@ -55,11 +52,6 @@ void global_cell_scale(GlobalPointers *gp)
     real dmin_loc = 1.0e30;
     real dmax_loc = 0.0;
 
-    /*
-     * Unit diagnostics only: preserve one known cell and the minimum-width
-     * cell, including its nearest face, for comparison with Fluent's scaled
-     * Domain Extents.  These values are printed after the global reduction.
-     */
     int first_fluid_cell = 1;
     real first_xc[ND_ND] = {0.0};
     real first_dxf = 0.0;
@@ -79,7 +71,6 @@ void global_cell_scale(GlobalPointers *gp)
             {
                 C_CENTROID(xc, cell, cell_th);
 
-                /* Distance from the cell center to the nearest face center */
                 dmin = 1.0e30;
                 c_face_loop(cell, cell_th, n)
                 {
@@ -112,7 +103,7 @@ void global_cell_scale(GlobalPointers *gp)
                 }
 
                 dxf_cell = 2.0 * dmin;
-                /* Guard degenerate cells against div-by-zero downstream. */
+
                 if (dxf_cell < 1.0e-12)
                     dxf_cell = 1.0e-12;
                 C_UDMI(cell, cell_th, udm_dxf) = dxf_cell;
@@ -135,14 +126,7 @@ void global_cell_scale(GlobalPointers *gp)
                 if (dxf_cell < dmin_loc)
                 {
                     dmin_loc = dxf_cell;
-                    /*
-                     * C_IDENT is NOT a Fluent API (verified: absent from the
-                     * whole v221 tree) and never compiled in host builds
-                     * (#if !RP_HOST), so the node builds failed with LNK2019.
-                     * Use the partition-local cell index instead; the
-                     * @unit-check print is local by design ("local min cell
-                     * id").
-                     */
+
                     min_cell_id = cell;
                     min_dxf = dxf_cell;
                     min_dist = dmin;
@@ -158,15 +142,11 @@ void global_cell_scale(GlobalPointers *gp)
                 }
                 if (dxf_cell > dmax_loc)
                     dmax_loc = dxf_cell;
-            } /* end of fluid cells */
+            }
         }
         end_c_loop(cell, cell_th)
-    } /* end of thread loop c */
+    }
 
-    /*
-     * Assign first, then reduce in place (serial keeps the local value,
-     * which is already global; nodes reduce across partitions).
-     */
     dxf_min_global = dmin_loc;
     dxf_max_global = dmax_loc;
 
@@ -175,15 +155,9 @@ void global_cell_scale(GlobalPointers *gp)
     dxf_max_global = PRF_GRHIGH1(dxf_max_global);
 #endif
 
-    /* -------------------- P3: mesh health report -------------------- */
     Message0("@mesh: dxf_min = %.3e  dxf_max = %.3e  ratio = %.1f\n",
              dxf_min_global, dxf_max_global, dxf_max_global / dxf_min_global);
 
-    /*
-     * Unit audit: raw UDF coordinates have no conversion in this routine.
-     * Compare @unit-check coordinates with Fluent's post-scale Domain Extents:
-     * m -> x about 1.223..1.243; mm -> x about 1223..1243.
-     */
 #if RP_3D
     Message0("@unit-check: first fluid cell: xc=(%.9e, %.9e, %.9e) m? "
              "dxf_cell=%.9e volume=%.9e\n",
@@ -226,11 +200,82 @@ void global_cell_scale(GlobalPointers *gp)
         Message0("@mesh: WARNING - dxf_max/dxf_min > 10:\n"
                  "@mesh:          CFL is structurally conservative, check mesh quality\n");
     }
-#endif /* !RP_HOST */
+#endif
 
-    /*
-     * Set on host AND nodes so the DEFINE_ADJUST guard fires exactly once
-     * and the paired node_to_host_real_1 calls stay collective.
-     */
     dxf_ready = 1;
+}
+
+void get_maxmin(GlobalPointers *gp, real *umax, real *vofmin, real *cflvel)
+{
+#if !RP_HOST
+    cell_t cell;
+    Domain *mix_domain = gp->mix_domain;
+    Thread *cell_th = gp->cell_th;
+    Thread *liq_th = NULL;
+
+    real vel_mag = 0.0;
+    real vofl = 0.0;
+    real dxf_cell = 0.0;
+    real cflvel_loc = 0.0;
+
+    *umax = 0.0;
+    *vofmin = 1.0;
+    *cflvel = 0.0;
+
+    thread_loop_c(cell_th, mix_domain)
+    {
+        if (FLUID_THREAD_P(cell_th))
+        {
+            liq_th = THREAD_SUB_THREAD(cell_th, liq_phase_index);
+        }
+        begin_c_loop(cell, cell_th)
+        {
+            if (FLUID_THREAD_P(cell_th))
+            {
+#if RP_3D
+                {
+                    real u = C_U(cell, cell_th);
+                    real v = C_V(cell, cell_th);
+                    real w = C_W(cell, cell_th);
+                    vel_mag = sqrt(u * u + v * v + w * w);
+                }
+#else
+                {
+                    real u = C_U(cell, cell_th);
+                    real v = C_V(cell, cell_th);
+                    vel_mag = sqrt(u * u + v * v);
+                }
+#endif
+                vofl = C_VOF(cell, liq_th);
+
+                if (vel_mag > (*umax))
+                {
+                    (*umax) = vel_mag;
+                }
+
+                dxf_cell = C_UDMI(cell, cell_th, udm_dxf);
+                if (dxf_cell <= 0.0)
+                    dxf_cell = (dxf_min_global > 0.0) ? dxf_min_global : 1.0e-12;
+                cflvel_loc = vel_mag / dxf_cell;
+                if (cflvel_loc > (*cflvel))
+                {
+                    (*cflvel) = cflvel_loc;
+                }
+                if (vofl < (*vofmin))
+                {
+                    (*vofmin) = vofl;
+                }
+            }
+        }
+        end_c_loop(cell, cell_th)
+    }
+
+#if RP_NODE
+
+    (*umax) = PRF_GRHIGH1(*umax);
+    (*vofmin) = PRF_GRLOW1(*vofmin);
+    (*cflvel) = PRF_GRHIGH1(*cflvel);
+#endif
+
+#endif
 }

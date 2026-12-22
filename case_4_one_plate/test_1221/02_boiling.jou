@@ -4,7 +4,7 @@
 /define/models/unsteady-2nd-order? yes
 /define/user-defined/user-defined-memory 13
 /define/user-defined/user-defined-scalars 2 yes no yes "none" "none" yes "none" "none"
-/define/user-defined/compiled-functions compile libudf yes udf/fluidprops_sat.c udf/global_cell_scale.c udf/global_clamp_nonneg.c udf/global_get_maxmin.c udf/global_pointers_init.c udf/main.c udf/phasechange_macro_interface.c udf/r134a_props_diag.c udf/times_IO.c udf/times_control_dt.c udf/times_init.c "" udf/fluidprops.h udf/myglobal.h udf/phasechange.h udf/r134a_props_config.h udf/times.h ""
+/define/user-defined/compiled-functions compile libudf yes udf/main.c udf/global_functions.c udf/phasechange.c udf/r134a.c udf/timestep.c "" udf/myglobal.h udf/r134a_props_config.h udf/r134a_table.h udf/times.h ""
 /define/user-defined/compiled-functions load libudf
 /define/models/multiphase/model vof
 /define/models/multiphase/body-force-formulation yes
