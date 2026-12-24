@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="980" viewBox="0 0 1520 980" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1520" height="980" fill="#FFFFFF"/>
+<rect x="0" y="0" width="15" height="980" fill="#006F83"/>
+<text x="58" y="69.68" font-size="38" fill="#006F83" font-weight="700" text-anchor="start">03</text>
+<line x1="129" y1="33" x2="129" y2="76" stroke="#B6CBD6" stroke-width="2"/>
+<text x="155" y="68.32" font-size="37" fill="#122E46" font-weight="700" text-anchor="start">口琴管组件 2  /  换热侧外壁测温</text>
+<text x="59" y="121.28" font-size="23" fill="#476277" font-weight="400" text-anchor="start">实验记录，单位 °C。站位按左端为零、总长 671.28 mm 展开。上、中、下排的高度仅作示意。</text>
+<text x="1460" y="62.92" font-size="22" fill="#006F83" font-weight="700" text-anchor="end">W3    /    测点定位</text>
+<line x1="58" y1="154" x2="1462" y2="154" stroke="#B6CBD6" stroke-width="2"/>
+<rect x="162" y="262" width="57" height="412" fill="#E7A564"/>
+<rect x="1351" y="262" width="57" height="412" fill="#E7A564"/>
+<rect x="219" y="262" width="1132" height="412" fill="#EDF3F6"/>
+<rect x="268.73" y="262" width="1032.54" height="412" fill="#FFFAF2"/>
+<line x1="219" y1="270.58" x2="1351" y2="270.58" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="279.17" x2="1351" y2="279.17" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="287.75" x2="1351" y2="287.75" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="296.33" x2="1351" y2="296.33" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="304.92" x2="1351" y2="304.92" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="313.5" x2="1351" y2="313.5" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="322.08" x2="1351" y2="322.08" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="330.67" x2="1351" y2="330.67" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="339.25" x2="1351" y2="339.25" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="347.83" x2="1351" y2="347.83" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="356.42" x2="1351" y2="356.42" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="365" x2="1351" y2="365" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="373.58" x2="1351" y2="373.58" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="382.17" x2="1351" y2="382.17" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="390.75" x2="1351" y2="390.75" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="399.33" x2="1351" y2="399.33" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="407.92" x2="1351" y2="407.92" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="416.5" x2="1351" y2="416.5" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="425.08" x2="1351" y2="425.08" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="433.67" x2="1351" y2="433.67" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="442.25" x2="1351" y2="442.25" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="450.83" x2="1351" y2="450.83" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="459.42" x2="1351" y2="459.42" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="468" x2="1351" y2="468" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="476.58" x2="1351" y2="476.58" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="485.17" x2="1351" y2="485.17" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="493.75" x2="1351" y2="493.75" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="502.33" x2="1351" y2="502.33" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="510.92" x2="1351" y2="510.92" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="519.5" x2="1351" y2="519.5" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="528.08" x2="1351" y2="528.08" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="536.67" x2="1351" y2="536.67" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="545.25" x2="1351" y2="545.25" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="553.83" x2="1351" y2="553.83" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="562.42" x2="1351" y2="562.42" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="571" x2="1351" y2="571" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="579.58" x2="1351" y2="579.58" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="588.17" x2="1351" y2="588.17" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="596.75" x2="1351" y2="596.75" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="605.33" x2="1351" y2="605.33" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="613.92" x2="1351" y2="613.92" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="622.5" x2="1351" y2="622.5" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="631.08" x2="1351" y2="631.08" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="639.67" x2="1351" y2="639.67" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="648.25" x2="1351" y2="648.25" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="656.83" x2="1351" y2="656.83" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="219" y1="665.42" x2="1351" y2="665.42" stroke="#E2E7E9" stroke-width="1"/>
+<line x1="162" y1="262" x2="1408" y2="262" stroke="#122E46" stroke-width="2.5"/>
+<line x1="162" y1="674" x2="1408" y2="674" stroke="#122E46" stroke-width="2.5"/>
+<line x1="268.73" y1="262" x2="268.73" y2="674" stroke="#C84A17" stroke-width="1.9" stroke-dasharray="6,6"/>
+<line x1="1301.27" y1="262" x2="1301.27" y2="674" stroke="#C84A17" stroke-width="1.9" stroke-dasharray="6,6"/>
+<text x="137" y="331.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="end">上排  -4</text>
+<line x1="219" y1="327" x2="1351" y2="327" stroke="#B6CBD6" stroke-width="1.6" stroke-dasharray="6,6"/>
+<text x="137" y="472.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="end">中排  -5</text>
+<line x1="219" y1="468" x2="1351" y2="468" stroke="#B6CBD6" stroke-width="1.6" stroke-dasharray="6,6"/>
+<text x="137" y="613.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="end">下排  -6</text>
+<line x1="219" y1="609" x2="1351" y2="609" stroke="#B6CBD6" stroke-width="1.6" stroke-dasharray="6,6"/>
+<text x="190" y="462.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="middle">入</text>
+<text x="190" y="492.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="middle">口</text>
+<text x="1380" y="462.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="middle">出</text>
+<text x="1380" y="492.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="middle">口</text>
+<line x1="1444" y1="365" x2="1444" y2="554.4" stroke="#A03758" stroke-width="5"/>
+<polygon points="1444,568 1452.16,551 1435.84,551" fill="#A03758"/>
+<text x="1444" y="345.2" font-size="20" fill="#A03758" font-weight="700" text-anchor="middle">重力</text>
+<text x="65" y="197.2" font-size="20" fill="#122E46" font-weight="700" text-anchor="start">测点站</text>
+<text x="65" y="235.84" font-size="19" fill="#476277" font-weight="400" text-anchor="start">位置 / mm</text>
+<text x="303.32" y="197" font-size="25" fill="#122E46" font-weight="700" text-anchor="middle">T1</text>
+<text x="303.32" y="235.2" font-size="20" fill="#476277" font-weight="500" text-anchor="middle">50</text>
+<line x1="303.32" y1="248" x2="303.32" y2="687" stroke="#B6CBD6" stroke-width="1.6" stroke-dasharray="6,6"/>
+<circle cx="303.32" cy="327" r="13" fill="#FFFFFF"/>
+<circle cx="303.32" cy="327" r="10" fill="#738796"/>
+<circle cx="303.32" cy="327" r="4" fill="#FFFFFF"/>
+<rect x="253.32" y="344" width="100" height="39" fill="#DFE7EC"/>
+<text x="303.32" y="371.28" font-size="23" fill="#476277" font-weight="700" text-anchor="middle">缺测</text>
+<circle cx="303.32" cy="468" r="13" fill="#FFFFFF"/>
+<circle cx="303.32" cy="468" r="10" fill="#738796"/>
+<circle cx="303.32" cy="468" r="4" fill="#FFFFFF"/>
+<rect x="253.32" y="485" width="100" height="39" fill="#DFE7EC"/>
+<text x="303.32" y="512.28" font-size="23" fill="#476277" font-weight="700" text-anchor="middle">缺测</text>
+<circle cx="303.32" cy="609" r="13" fill="#FFFFFF"/>
+<circle cx="303.32" cy="609" r="10" fill="#738796"/>
+<circle cx="303.32" cy="609" r="4" fill="#FFFFFF"/>
+<rect x="253.32" y="626" width="100" height="39" fill="#DFE7EC"/>
+<text x="303.32" y="653.28" font-size="23" fill="#476277" font-weight="700" text-anchor="middle">缺测</text>
+<text x="303.32" y="725.28" font-size="23" fill="#476277" font-weight="700" text-anchor="middle">—</text>
+<text x="665.88" y="197" font-size="25" fill="#122E46" font-weight="700" text-anchor="middle">T7</text>
+<text x="665.88" y="235.2" font-size="20" fill="#476277" font-weight="500" text-anchor="middle">265</text>
+<line x1="665.88" y1="248" x2="665.88" y2="687" stroke="#B6CBD6" stroke-width="1.6" stroke-dasharray="6,6"/>
+<circle cx="665.88" cy="327" r="13" fill="#FFFFFF"/>
+<circle cx="665.88" cy="327" r="10" fill="#1B5197"/>
+<circle cx="665.88" cy="327" r="4" fill="#FFFFFF"/>
+<rect x="615.88" y="344" width="100" height="39" fill="#1B5197"/>
+<text x="665.88" y="371.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">12.36</text>
+<circle cx="665.88" cy="468" r="13" fill="#FFFFFF"/>
+<circle cx="665.88" cy="468" r="10" fill="#047D91"/>
+<circle cx="665.88" cy="468" r="4" fill="#FFFFFF"/>
+<rect x="615.88" y="485" width="100" height="39" fill="#047D91"/>
+<text x="665.88" y="512.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">17.45</text>
+<circle cx="665.88" cy="609" r="13" fill="#FFFFFF"/>
+<circle cx="665.88" cy="609" r="10" fill="#047D91"/>
+<circle cx="665.88" cy="609" r="4" fill="#FFFFFF"/>
+<rect x="615.88" y="626" width="100" height="39" fill="#047D91"/>
+<text x="665.88" y="653.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">17.15</text>
+<text x="665.88" y="725.28" font-size="23" fill="#147998" font-weight="700" text-anchor="middle">-4.79</text>
+<text x="804.39" y="197" font-size="25" fill="#122E46" font-weight="700" text-anchor="middle">T14</text>
+<text x="804.39" y="235.2" font-size="20" fill="#C84A17" font-weight="500" text-anchor="middle">≈ 347.14</text>
+<line x1="804.39" y1="248" x2="804.39" y2="687" stroke="#B6CBD6" stroke-width="1.6" stroke-dasharray="6,6"/>
+<circle cx="804.39" cy="327" r="13" fill="#FFFFFF"/>
+<circle cx="804.39" cy="327" r="10" fill="#B75216"/>
+<circle cx="804.39" cy="327" r="4" fill="#FFFFFF"/>
+<rect x="754.39" y="344" width="100" height="39" fill="#B75216"/>
+<text x="804.39" y="371.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">33.39</text>
+<circle cx="804.39" cy="468" r="13" fill="#FFFFFF"/>
+<circle cx="804.39" cy="468" r="10" fill="#147464"/>
+<circle cx="804.39" cy="468" r="4" fill="#FFFFFF"/>
+<rect x="754.39" y="485" width="100" height="39" fill="#147464"/>
+<text x="804.39" y="512.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">22.10</text>
+<circle cx="804.39" cy="609" r="13" fill="#FFFFFF"/>
+<circle cx="804.39" cy="609" r="10" fill="#047D91"/>
+<circle cx="804.39" cy="609" r="4" fill="#FFFFFF"/>
+<rect x="754.39" y="626" width="100" height="39" fill="#047D91"/>
+<text x="804.39" y="653.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">19.20</text>
+<text x="804.39" y="725.28" font-size="23" fill="#C84A17" font-weight="700" text-anchor="middle">+14.19</text>
+<text x="942.91" y="197" font-size="25" fill="#122E46" font-weight="700" text-anchor="middle">T21</text>
+<text x="942.91" y="235.2" font-size="20" fill="#476277" font-weight="500" text-anchor="middle">429.28</text>
+<line x1="942.91" y1="248" x2="942.91" y2="687" stroke="#B6CBD6" stroke-width="1.6" stroke-dasharray="6,6"/>
+<circle cx="942.91" cy="327" r="13" fill="#FFFFFF"/>
+<circle cx="942.91" cy="327" r="10" fill="#BE331F"/>
+<circle cx="942.91" cy="327" r="4" fill="#FFFFFF"/>
+<rect x="892.91" y="344" width="100" height="39" fill="#BE331F"/>
+<text x="942.91" y="371.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">37.15</text>
+<circle cx="942.91" cy="468" r="13" fill="#FFFFFF"/>
+<circle cx="942.91" cy="468" r="10" fill="#9F6A0E"/>
+<circle cx="942.91" cy="468" r="4" fill="#FFFFFF"/>
+<rect x="892.91" y="485" width="100" height="39" fill="#9F6A0E"/>
+<text x="942.91" y="512.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">25.92</text>
+<circle cx="942.91" cy="609" r="13" fill="#FFFFFF"/>
+<circle cx="942.91" cy="609" r="10" fill="#147464"/>
+<circle cx="942.91" cy="609" r="4" fill="#FFFFFF"/>
+<rect x="892.91" y="626" width="100" height="39" fill="#147464"/>
+<text x="942.91" y="653.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">20.39</text>
+<text x="942.91" y="725.28" font-size="23" fill="#C84A17" font-weight="700" text-anchor="middle">+16.76</text>
+<text x="1266.68" y="197" font-size="25" fill="#122E46" font-weight="700" text-anchor="middle">T27</text>
+<text x="1266.68" y="235.2" font-size="20" fill="#476277" font-weight="500" text-anchor="middle">621.28</text>
+<line x1="1266.68" y1="248" x2="1266.68" y2="687" stroke="#B6CBD6" stroke-width="1.6" stroke-dasharray="6,6"/>
+<circle cx="1266.68" cy="327" r="13" fill="#FFFFFF"/>
+<circle cx="1266.68" cy="327" r="10" fill="#9F1C3B"/>
+<circle cx="1266.68" cy="327" r="4" fill="#FFFFFF"/>
+<rect x="1216.68" y="344" width="100" height="39" fill="#9F1C3B"/>
+<text x="1266.68" y="371.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">43.38</text>
+<circle cx="1266.68" cy="468" r="13" fill="#FFFFFF"/>
+<circle cx="1266.68" cy="468" r="10" fill="#B75216"/>
+<circle cx="1266.68" cy="468" r="4" fill="#FFFFFF"/>
+<rect x="1216.68" y="485" width="100" height="39" fill="#B75216"/>
+<text x="1266.68" y="512.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">30.10</text>
+<circle cx="1266.68" cy="609" r="13" fill="#FFFFFF"/>
+<circle cx="1266.68" cy="609" r="10" fill="#047D91"/>
+<circle cx="1266.68" cy="609" r="4" fill="#FFFFFF"/>
+<rect x="1216.68" y="626" width="100" height="39" fill="#047D91"/>
+<text x="1266.68" y="653.28" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">19.07</text>
+<text x="1266.68" y="725.28" font-size="23" fill="#C84A17" font-weight="700" text-anchor="middle">+24.31</text>
+<text x="60" y="724.2" font-size="20" fill="#122E46" font-weight="700" text-anchor="start">上排 − 下排 / K</text>
+<line x1="290" y1="786" x2="453.8" y2="786" stroke="#006F83" stroke-width="4"/>
+<polygon points="465,786 451,779.28 451,792.72" fill="#006F83"/>
+<text x="482" y="793.2" font-size="20" fill="#006F83" font-weight="700" text-anchor="start">假定流向  +X</text>
+<rect x="746" y="774" width="32" height="24" fill="#FFFAF2"/>
+<line x1="746" y1="774" x2="746" y2="798" stroke="#C84A17" stroke-width="2.5" stroke-dasharray="3,3"/>
+<text x="791" y="793.2" font-size="20" fill="#122E46" font-weight="400" text-anchor="start">居中受热  612.30 mm</text>
+<text x="1068" y="792.84" font-size="19" fill="#476277" font-weight="400" text-anchor="start">T14 暂取 T7 与 T21 中点</text>
+<rect x="54" y="840" width="1412" height="116" fill="#F2F7FA"/>
+<rect x="54" y="840" width="6" height="116" fill="#006F83"/>
+<text x="85" y="905.64" font-size="24" fill="#006F83" font-weight="700" text-anchor="start">对比目标</text>
+<line x1="278" y1="865" x2="278" y2="932" stroke="#B6CBD6" stroke-width="2"/>
+<text x="309" y="882.28" font-size="23" fill="#122E46" font-weight="700" text-anchor="start">T7 上排比下排低 4.79 K，T14 起转为上排更热，至 T27 温差为 24.31 K。</text>
+<text x="309" y="927.56" font-size="21" fill="#476277" font-weight="400" text-anchor="start">最高实测点为 T27-4，43.38 °C。T1 三个原始零值保留但不评分。颜色仅标识离散读数，未插值。</text>
+</svg>

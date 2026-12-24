@@ -1,0 +1,16 @@
+sensor,station,row_suffix,row_location,x_from_left_mm,x_basis,z_mm,raw_C,observed_C,include_in_comparison,status
+T1-4,T1,4,upper,50.00,dimension,,0.00,,0,zero_placeholder
+T7-4,T7,4,upper,265.00,dimension_sum,,12.36,12.36,1,reported
+T14-4,T14,4,upper,347.14,assumed_midpoint,,33.39,33.39,1,reported
+T21-4,T21,4,upper,429.28,from_right,,37.15,37.15,1,reported
+T27-4,T27,4,upper,621.28,from_right,,43.38,43.38,1,reported
+T1-5,T1,5,middle,50.00,dimension,,0.00,,0,zero_placeholder
+T7-5,T7,5,middle,265.00,dimension_sum,,17.45,17.45,1,reported
+T14-5,T14,5,middle,347.14,assumed_midpoint,,22.10,22.10,1,reported
+T21-5,T21,5,middle,429.28,from_right,,25.92,25.92,1,reported
+T27-5,T27,5,middle,621.28,from_right,,30.10,30.10,1,reported
+T1-6,T1,6,lower,50.00,dimension,,0.00,,0,zero_placeholder
+T7-6,T7,6,lower,265.00,dimension_sum,,17.15,17.15,1,reported
+T14-6,T14,6,lower,347.14,assumed_midpoint,,19.20,19.20,1,reported
+T21-6,T21,6,lower,429.28,from_right,,20.39,20.39,1,reported
+T27-6,T27,6,lower,621.28,from_right,,19.07,19.07,1,reported

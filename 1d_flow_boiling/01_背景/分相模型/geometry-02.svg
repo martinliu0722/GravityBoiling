@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="980" viewBox="0 0 1520 980" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1520" height="980" fill="#FFFFFF"/>
+<rect x="0" y="0" width="15" height="980" fill="#006F83"/>
+<text x="58" y="69.68" font-size="38" fill="#006F83" font-weight="700" text-anchor="start">02</text>
+<line x1="129" y1="33" x2="129" y2="76" stroke="#B6CBD6" stroke-width="2"/>
+<text x="155" y="68.32" font-size="37" fill="#122E46" font-weight="700" text-anchor="start">W3 截面  /  孔列与受热面尺寸核对</text>
+<text x="59" y="121.28" font-size="23" fill="#476277" font-weight="400" text-anchor="start">从出口看向入口，主流沿 +X 朝向读者。按方案 A 示意，右侧为 +Y 加热面。所有长度单位为 mm。</text>
+<text x="1460" y="62.92" font-size="22" fill="#006F83" font-weight="700" text-anchor="end">W3    /    待确认</text>
+<line x1="58" y1="154" x2="1462" y2="154" stroke="#B6CBD6" stroke-width="2"/>
+<text x="59" y="205.36" font-size="26" fill="#122E46" font-weight="700" text-anchor="start">全截面  /  竖排 48 孔</text>
+<text x="560" y="205.36" font-size="26" fill="#122E46" font-weight="700" text-anchor="start">局部放大</text>
+<text x="1020" y="205.36" font-size="26" fill="#122E46" font-weight="700" text-anchor="start">孔列尺寸  /  请选择</text>
+<line x1="515" y1="179" x2="515" y2="811" stroke="#B6CBD6" stroke-width="2"/>
+<line x1="988" y1="179" x2="988" y2="811" stroke="#B6CBD6" stroke-width="2"/>
+<rect x="224" y="265" width="86" height="489" fill="#122E46"/>
+<rect x="228" y="268" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="278.13" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="288.25" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="298.38" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="308.5" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="318.63" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="328.75" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="338.88" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="349" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="359.13" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="369.25" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="379.38" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="389.5" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="399.63" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="409.75" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="419.88" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="430" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="440.13" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="450.25" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="460.38" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="470.5" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="480.63" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="490.75" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="500.88" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="511" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="521.13" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="531.25" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="541.38" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="551.5" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="561.63" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="571.75" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="581.88" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="592" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="602.13" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="612.25" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="622.38" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="632.5" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="642.63" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="652.75" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="662.88" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="673" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="683.13" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="693.25" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="703.38" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="713.5" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="723.63" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="733.75" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="228" y="743.88" width="78" height="7.13" fill="#D4F1F8"/>
+<rect x="310" y="271" width="8" height="477" fill="#F4A354"/>
+<line x1="372" y1="292" x2="327.8" y2="292" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,292 330,297.28 330,286.72" fill="#C84A17"/>
+<line x1="372" y1="340" x2="327.8" y2="340" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,340 330,345.28 330,334.72" fill="#C84A17"/>
+<line x1="372" y1="388" x2="327.8" y2="388" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,388 330,393.28 330,382.72" fill="#C84A17"/>
+<line x1="372" y1="436" x2="327.8" y2="436" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,436 330,441.28 330,430.72" fill="#C84A17"/>
+<line x1="372" y1="484" x2="327.8" y2="484" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,484 330,489.28 330,478.72" fill="#C84A17"/>
+<line x1="372" y1="532" x2="327.8" y2="532" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,532 330,537.28 330,526.72" fill="#C84A17"/>
+<line x1="372" y1="580" x2="327.8" y2="580" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,580 330,585.28 330,574.72" fill="#C84A17"/>
+<line x1="372" y1="628" x2="327.8" y2="628" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,628 330,633.28 330,622.72" fill="#C84A17"/>
+<line x1="372" y1="676" x2="327.8" y2="676" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,676 330,681.28 330,670.72" fill="#C84A17"/>
+<line x1="372" y1="724" x2="327.8" y2="724" stroke="#C84A17" stroke-width="3"/>
+<polygon points="319,724 330,729.28 330,718.72" fill="#C84A17"/>
+<line x1="97" y1="268" x2="218" y2="268" stroke="#476277" stroke-width="1.5"/>
+<line x1="97" y1="751" x2="218" y2="751" stroke="#476277" stroke-width="1.5"/>
+<line x1="107" y1="276" x2="107" y2="743" stroke="#476277" stroke-width="2"/>
+<polygon points="107,751 111.8,741 102.2,741" fill="#476277"/>
+<polygon points="107,268 102.2,278 111.8,278" fill="#476277"/>
+<rect x="60" y="466" width="147" height="85" fill="#FFFFFF"/>
+<text x="131" y="493.2" font-size="20" fill="#476277" font-weight="700" text-anchor="middle">孔列净高</text>
+<text x="131" y="535" font-size="25" fill="#122E46" font-weight="700" text-anchor="middle">64.40</text>
+<line x1="325" y1="271" x2="453" y2="271" stroke="#C84A17" stroke-width="1.5"/>
+<line x1="325" y1="748" x2="453" y2="748" stroke="#C84A17" stroke-width="1.5"/>
+<line x1="442" y1="279" x2="442" y2="740" stroke="#C84A17" stroke-width="2"/>
+<polygon points="442,748 446.8,738 437.2,738" fill="#C84A17"/>
+<polygon points="442,271 437.2,281 446.8,281" fill="#C84A17"/>
+<rect x="380" y="467" width="118" height="89" fill="#FFFFFF"/>
+<text x="439" y="497.2" font-size="20" fill="#C84A17" font-weight="700" text-anchor="middle">受热宽</text>
+<text x="439" y="537.64" font-size="24" fill="#C84A17" font-weight="700" text-anchor="middle">63.60</text>
+<text x="264" y="244.84" font-size="19" fill="#122E46" font-weight="700" text-anchor="middle">孔 48</text>
+<text x="264" y="791.84" font-size="19" fill="#122E46" font-weight="700" text-anchor="middle">孔 01</text>
+<rect x="674" y="305" width="192" height="438" fill="#A2B5C4"/>
+<rect x="674" y="305" width="192" height="114" fill="#D4F1F8"/>
+<circle cx="770" cy="361" r="17" fill="#006F83"/>
+<circle cx="770" cy="361" r="14.28" fill="#FFFFFF"/>
+<circle cx="770" cy="361" r="5.78" fill="#006F83"/>
+<rect x="674" y="467" width="192" height="114" fill="#D4F1F8"/>
+<circle cx="770" cy="523" r="17" fill="#006F83"/>
+<circle cx="770" cy="523" r="14.28" fill="#FFFFFF"/>
+<circle cx="770" cy="523" r="5.78" fill="#006F83"/>
+<rect x="674" y="629" width="192" height="114" fill="#D4F1F8"/>
+<circle cx="770" cy="685" r="17" fill="#006F83"/>
+<circle cx="770" cy="685" r="14.28" fill="#FFFFFF"/>
+<circle cx="770" cy="685" r="5.78" fill="#006F83"/>
+<line x1="674" y1="305" x2="674" y2="743" stroke="#122E46" stroke-width="3"/>
+<rect x="866" y="305" width="24" height="438" fill="#F4A354"/>
+<line x1="963" y1="326" x2="902.6" y2="326" stroke="#C84A17" stroke-width="3.3"/>
+<polygon points="893,326 905,331.76 905,320.24" fill="#C84A17"/>
+<line x1="963" y1="382" x2="902.6" y2="382" stroke="#C84A17" stroke-width="3.3"/>
+<polygon points="893,382 905,387.76 905,376.24" fill="#C84A17"/>
+<line x1="963" y1="438" x2="902.6" y2="438" stroke="#C84A17" stroke-width="3.3"/>
+<polygon points="893,438 905,443.76 905,432.24" fill="#C84A17"/>
+<line x1="963" y1="494" x2="902.6" y2="494" stroke="#C84A17" stroke-width="3.3"/>
+<polygon points="893,494 905,499.76 905,488.24" fill="#C84A17"/>
+<line x1="963" y1="550" x2="902.6" y2="550" stroke="#C84A17" stroke-width="3.3"/>
+<polygon points="893,550 905,555.76 905,544.24" fill="#C84A17"/>
+<line x1="963" y1="606" x2="902.6" y2="606" stroke="#C84A17" stroke-width="3.3"/>
+<polygon points="893,606 905,611.76 905,600.24" fill="#C84A17"/>
+<line x1="963" y1="662" x2="902.6" y2="662" stroke="#C84A17" stroke-width="3.3"/>
+<polygon points="893,662 905,667.76 905,656.24" fill="#C84A17"/>
+<line x1="963" y1="718" x2="902.6" y2="718" stroke="#C84A17" stroke-width="3.3"/>
+<polygon points="893,718 905,723.76 905,712.24" fill="#C84A17"/>
+<line x1="674" y1="237" x2="674" y2="297" stroke="#476277" stroke-width="1.5"/>
+<line x1="866" y1="237" x2="866" y2="297" stroke="#476277" stroke-width="1.5"/>
+<line x1="682" y1="261" x2="858" y2="261" stroke="#476277" stroke-width="2"/>
+<polygon points="866,261 856,256.2 856,265.8" fill="#476277"/>
+<polygon points="674,261 684,265.8 684,256.2" fill="#476277"/>
+<rect x="727" y="237" width="86" height="46" fill="#FFFFFF"/>
+<text x="770" y="267.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="middle">1.60</text>
+<line x1="615" y1="305" x2="666" y2="305" stroke="#476277" stroke-width="1.5"/>
+<line x1="615" y1="419" x2="666" y2="419" stroke="#476277" stroke-width="1.5"/>
+<line x1="615" y1="467" x2="666" y2="467" stroke="#476277" stroke-width="1.5"/>
+<line x1="627" y1="313" x2="627" y2="411" stroke="#476277" stroke-width="2"/>
+<polygon points="627,419 631.8,409 622.2,409" fill="#476277"/>
+<polygon points="627,305 622.2,315 631.8,315" fill="#476277"/>
+<text x="611" y="369.56" font-size="21" fill="#122E46" font-weight="700" text-anchor="end">0.95</text>
+<line x1="627" y1="426.2" x2="627" y2="459.8" stroke="#476277" stroke-width="2"/>
+<polygon points="627,467 631.32,458 622.68,458" fill="#476277"/>
+<polygon points="627,419 622.68,428 631.32,428" fill="#476277"/>
+<text x="611" y="450.56" font-size="21" fill="#122E46" font-weight="700" text-anchor="end">0.40</text>
+<text x="770" y="450.2" font-size="20" fill="#122E46" font-weight="700" text-anchor="middle">铝肋</text>
+<text x="770" y="612.2" font-size="20" fill="#122E46" font-weight="700" text-anchor="middle">铝肋</text>
+<line x1="592" y1="567" x2="592" y2="673.4" stroke="#A03758" stroke-width="5"/>
+<polygon points="592,687 600.16,670 583.84,670" fill="#A03758"/>
+<text x="592" y="546.56" font-size="21" fill="#A03758" font-weight="700" text-anchor="middle">重力</text>
+<text x="777" y="795.2" font-size="20" fill="#C84A17" font-weight="700" text-anchor="middle">+Y 侧盖板厚度暂沿用 0.20</text>
+<rect x="1010" y="245" width="457" height="176" fill="#E8F6F5"/>
+<rect x="1010" y="245" width="6" height="176" fill="#006F83"/>
+<text x="1037" y="282.92" font-size="22" fill="#006F83" font-weight="700" text-anchor="start">A   保留孔高与肋厚  ·  建议</text>
+<text x="1037" y="326.56" font-size="21" fill="#122E46" font-weight="700" text-anchor="start">48 × 0.95 + 47 × 0.40 = 64.40</text>
+<text x="1037" y="368.2" font-size="20" fill="#122E46" font-weight="400" text-anchor="start">63.60 仅作居中受热宽度，</text>
+<text x="1037" y="400.2" font-size="20" fill="#122E46" font-weight="400" text-anchor="start">孔列上、下各留 0.40 不直接加热。</text>
+<text x="1036" y="472.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="start">B   固定孔列净高 63.60</text>
+<text x="1036" y="513.2" font-size="20" fill="#476277" font-weight="400" text-anchor="start">保留孔高 0.95，肋厚改为 0.3830。</text>
+<line x1="1015" y1="543" x2="1460" y2="543" stroke="#B6CBD6" stroke-width="1.5"/>
+<text x="1036" y="591.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="start">C   固定孔列净高 63.60</text>
+<text x="1036" y="632.2" font-size="20" fill="#476277" font-weight="400" text-anchor="start">保留肋厚 0.40，孔高改为 0.9333。</text>
+<line x1="1015" y1="661" x2="1460" y2="661" stroke="#B6CBD6" stroke-width="1.5"/>
+<text x="1036" y="713.2" font-size="20" fill="#476277" font-weight="700" text-anchor="start">以上净高均不含上下外壁。</text>
+<text x="1036" y="753.2" font-size="20" fill="#476277" font-weight="400" text-anchor="start">若 63.60 是含外壁的总高，</text>
+<text x="1036" y="787.2" font-size="20" fill="#476277" font-weight="400" text-anchor="start">需再扣除上下外壁厚度。</text>
+<rect x="54" y="840" width="1412" height="116" fill="#F2F7FA"/>
+<rect x="54" y="840" width="6" height="116" fill="#006F83"/>
+<text x="85" y="905.64" font-size="24" fill="#006F83" font-weight="700" text-anchor="start">尺寸约定</text>
+<line x1="278" y1="865" x2="278" y2="932" stroke="#B6CBD6" stroke-width="2"/>
+<text x="309" y="882.28" font-size="23" fill="#122E46" font-weight="700" text-anchor="start">集管高 64.70 与孔列净高分别定义。图中两者的高度中线暂按重合处理。</text>
+<text x="309" y="927.56" font-size="21" fill="#476277" font-weight="400" text-anchor="start">单侧受热面为 612.30 × 63.60。热量经铝盖与肋传至各孔，保留横向导热。局部尺寸按标注为准。</text>
+</svg>

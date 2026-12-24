@@ -1,0 +1,222 @@
+{
+  "previous": {
+    "group": "G4",
+    "n": 80,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 0.0
+    }
+  },
+  "coupled": {
+    "group": "G4",
+    "n": 80,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 1.0
+    }
+  },
+  "strong": {
+    "group": "G4",
+    "n": 80,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 2.0
+    }
+  },
+  "weak": {
+    "group": "G4",
+    "n": 80,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 0.5
+    }
+  },
+  "beta15": {
+    "group": "G4",
+    "n": 80,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 1.5
+    }
+  },
+  "beta25": {
+    "group": "G4",
+    "n": 80,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 2.5
+    }
+  },
+  "beta30": {
+    "group": "G4",
+    "n": 80,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 3.0
+    }
+  },
+  "previous_160": {
+    "group": "G4",
+    "n": 160,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 0.0
+    }
+  },
+  "coupled_160": {
+    "group": "G4",
+    "n": 160,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 1.0
+    }
+  },
+  "strong_160": {
+    "group": "G4",
+    "n": 160,
+    "pin": 480000.0,
+    "flow": 0.007930555555555555,
+    "quality": 0.139,
+    "heat": 1056.8,
+    "g": 9.81,
+    "cseg": 0.75,
+    "exponent": 1.0,
+    "hdiam": 0.01192895636675732,
+    "slip": "chisholm",
+    "velocity": "volume",
+    "front_bias": 0.0,
+    "film": {
+      "inlet": 0.6,
+      "exchange_m": 0.25,
+      "equilibrium": 0.6,
+      "wet_limit": 0.1,
+      "coupling": 2.0
+    }
+  }
+}

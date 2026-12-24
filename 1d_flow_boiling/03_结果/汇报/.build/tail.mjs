@@ -1,0 +1,1 @@
+await (await PresentationFile.exportPptx(p)).save('draft.pptx');console.log('exported',count);await fs.writeFile('sources.json',JSON.stringify(chartSources));if(process.env.RENDER==='1'){for(let [i,slide] of p.slides.items.entries()){let img=await p.export({slide,format:'png',scale:1});await fs.writeFile('s'+(i+1)+'.png',new Uint8Array(await img.arrayBuffer()))}}

@@ -1,0 +1,25 @@
+G0 RMSE 11.206 T27 diff -0.028 T14 diff -0.001 peak 18.6
+G1 RMSE 11.162 T27 diff 0.425 T14 diff 0.011 peak 18.82
+G2 RMSE 8.706 T27 diff 37.122 T14 diff 0.054 peak 60.52
+G3 RMSE 10.066 T27 diff 0.552 T14 diff 0.031 peak 20.94
+G4 RMSE 7.7 T27 diff 35.745 T14 diff 0.407 peak 60.75
+G0_40 RMSE 11.226 T27 diff -0.027 T14 diff -0.001 peak 18.53
+G0_160 RMSE 11.204 T27 diff -0.028 T14 diff -0.001 peak 18.61
+G1_40 RMSE 11.183 T27 diff 0.413 T14 diff 0.011 peak 18.75
+G1_160 RMSE 11.159 T27 diff 0.426 T14 diff 0.011 peak 18.84
+G2_40 RMSE 8.671 T27 diff 36.723 T14 diff 0.058 peak 60.3
+G2_160 RMSE 8.708 T27 diff 37.132 T14 diff 0.053 peak 60.51
+G3_40 RMSE 10.099 T27 diff 0.535 T14 diff 0.031 peak 20.84
+G3_160 RMSE 10.062 T27 diff 0.553 T14 diff 0.031 peak 20.97
+G4_40 RMSE 7.662 T27 diff 35.376 T14 diff 0.413 peak 60.53
+G4_160 RMSE 7.702 T27 diff 35.752 T14 diff 0.405 peak 60.73
+G4_cseg_0.0 RMSE 10.066 T27 diff 0.552 T14 diff 0.031 peak 20.94
+G4_cseg_0.25 RMSE 9.515 T27 diff 4.844 T14 diff 0.058 peak 24.16
+G4_cseg_0.5 RMSE 8.499 T27 diff 11.795 T14 diff 0.068 peak 31.67
+G4_cseg_0.75 RMSE 7.502 T27 diff 23.705 T14 diff 0.087 peak 46.0
+G4_S1 RMSE 7.544 T27 diff 33.347 T14 diff -0.07 peak 52.6
+G4_Zivi RMSE 8.256 T27 diff 13.717 T14 diff 0.075 peak 34.14
+G4_sqrt RMSE 7.149 T27 diff 35.902 T14 diff 0.844 peak 60.79
+G4_square RMSE 8.078 T27 diff 35.59 T14 diff 0.199 peak 60.68
+G4_halfDh RMSE 7.701 T27 diff 35.746 T14 diff 0.407 peak 60.75
+PASS 24 cases

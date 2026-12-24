@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="980" viewBox="0 0 1520 980" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1520" height="980" fill="#FFFFFF"/>
+<rect x="0" y="0" width="15" height="980" fill="#006F83"/>
+<text x="58" y="69.68" font-size="38" fill="#006F83" font-weight="700" text-anchor="start">01</text>
+<line x1="129" y1="33" x2="129" y2="76" stroke="#B6CBD6" stroke-width="2"/>
+<text x="155" y="68.32" font-size="37" fill="#122E46" font-weight="700" text-anchor="start">下游冷板截面与入口边界</text>
+<text x="59" y="121.28" font-size="23" fill="#476277" font-weight="400" text-anchor="start">从出口向入口看，R134a 沿 +X 朝向读者。单板内 48 孔沿 Z 竖排，重力沿 −Z 向下。</text>
+<text x="1460" y="62.92" font-size="22" fill="#006F83" font-weight="700" text-anchor="end">B100   /   R134a</text>
+<line x1="58" y1="154" x2="1462" y2="154" stroke="#B6CBD6" stroke-width="2"/>
+<text x="60" y="208.36" font-size="26" fill="#122E46" font-weight="700" text-anchor="start">下游单板  /  48 孔</text>
+<text x="812" y="208.36" font-size="26" fill="#122E46" font-weight="700" text-anchor="start">单板局部放大  /  取相邻 4 孔</text>
+<line x1="768" y1="184" x2="768" y2="805" stroke="#B6CBD6" stroke-width="2"/>
+<rect x="214" y="263" width="72" height="484.92" fill="#122E46"/>
+<rect x="219" y="267" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="277" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="287" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="297" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="307" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="317" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="327" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="337" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="347" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="357" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="367" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="377" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="387" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="397" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="407" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="417" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="427" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="437" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="447" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="457" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="467" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="477" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="487" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="497" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="507" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="517" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="527" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="537" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="547" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="557" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="567" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="577" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="587" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="597" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="607" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="617" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="627" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="637" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="647" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="657" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="667" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="677" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="687" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="697" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="707" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="717" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="727" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="219" y="737" width="62" height="6.92" fill="#D4F1F8"/>
+<rect x="286" y="263" width="9" height="484.92" fill="#F4A354"/>
+<line x1="363" y1="289" x2="307.6" y2="289" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,289 310,294.76 310,283.24" fill="#C84A17"/>
+<line x1="363" y1="337" x2="307.6" y2="337" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,337 310,342.76 310,331.24" fill="#C84A17"/>
+<line x1="363" y1="385" x2="307.6" y2="385" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,385 310,390.76 310,379.24" fill="#C84A17"/>
+<line x1="363" y1="433" x2="307.6" y2="433" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,433 310,438.76 310,427.24" fill="#C84A17"/>
+<line x1="363" y1="481" x2="307.6" y2="481" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,481 310,486.76 310,475.24" fill="#C84A17"/>
+<line x1="363" y1="529" x2="307.6" y2="529" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,529 310,534.76 310,523.24" fill="#C84A17"/>
+<line x1="363" y1="577" x2="307.6" y2="577" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,577 310,582.76 310,571.24" fill="#C84A17"/>
+<line x1="363" y1="625" x2="307.6" y2="625" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,625 310,630.76 310,619.24" fill="#C84A17"/>
+<line x1="363" y1="673" x2="307.6" y2="673" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,673 310,678.76 310,667.24" fill="#C84A17"/>
+<line x1="363" y1="721" x2="307.6" y2="721" stroke="#C84A17" stroke-width="3"/>
+<polygon points="298,721 310,726.76 310,715.24" fill="#C84A17"/>
+<text x="250" y="243.84" font-size="19" fill="#122E46" font-weight="700" text-anchor="middle">孔 48</text>
+<text x="250" y="782.84" font-size="19" fill="#122E46" font-weight="700" text-anchor="middle">孔 01</text>
+<line x1="108" y1="267" x2="200" y2="267" stroke="#476277" stroke-width="1.5"/>
+<line x1="108" y1="743.92" x2="200" y2="743.92" stroke="#476277" stroke-width="1.5"/>
+<line x1="120" y1="275" x2="120" y2="735.92" stroke="#476277" stroke-width="2"/>
+<polygon points="120,743.92 124.8,733.92 115.2,733.92" fill="#476277"/>
+<polygon points="120,267 115.2,277 124.8,277" fill="#476277"/>
+<rect x="63" y="480" width="125" height="50" fill="#FFFFFF"/>
+<text x="120" y="512.92" font-size="22" fill="#476277" font-weight="700" text-anchor="middle">62 mm</text>
+<circle cx="480" cy="313" r="23" fill="#006F83"/>
+<circle cx="480" cy="313" r="19.32" fill="#FFFFFF"/>
+<circle cx="480" cy="313" r="7.82" fill="#006F83"/>
+<text x="480" y="374.56" font-size="21" fill="#006F83" font-weight="700" text-anchor="middle">+X 主流</text>
+<line x1="658" y1="285" x2="658" y2="370.8" stroke="#A03758" stroke-width="5"/>
+<polygon points="658,386 667.12,367 648.88,367" fill="#A03758"/>
+<text x="658" y="262.56" font-size="21" fill="#A03758" font-weight="700" text-anchor="middle">重力 −Z</text>
+<rect x="406" y="435" width="316" height="181" fill="#F2F7FA"/>
+<text x="564" y="473.2" font-size="20" fill="#476277" font-weight="700" text-anchor="middle">代表点  /  入口质量流量</text>
+<text x="564" y="519.64" font-size="24" fill="#006F83" font-weight="700" text-anchor="middle">57.1 ÷ 2 = 28.55 kg/h</text>
+<text x="564" y="563.2" font-size="20" fill="#122E46" font-weight="400" text-anchor="middle">入口绝压   480 kPa</text>
+<text x="564" y="597.2" font-size="20" fill="#122E46" font-weight="400" text-anchor="middle">入口干度   0.139</text>
+<line x1="525" y1="750" x2="525" y2="676.2" stroke="#122E46" stroke-width="3"/>
+<polygon points="525,665 518.28,679 531.72,679" fill="#122E46"/>
+<line x1="525" y1="750" x2="638.8" y2="750" stroke="#122E46" stroke-width="3"/>
+<polygon points="650,750 636,743.28 636,756.72" fill="#122E46"/>
+<text x="542" y="685.2" font-size="20" fill="#122E46" font-weight="700" text-anchor="start">+Z</text>
+<text x="613" y="728.2" font-size="20" fill="#122E46" font-weight="700" text-anchor="start">+Y</text>
+<rect x="945" y="280" width="218" height="460" fill="#A2B5C4"/>
+<rect x="1163" y="280" width="26" height="460" fill="#F4A354"/>
+<rect x="945" y="280" width="218" height="85" fill="#D4F1F8"/>
+<circle cx="1054" cy="322" r="16" fill="#006F83"/>
+<circle cx="1054" cy="322" r="13.44" fill="#FFFFFF"/>
+<circle cx="1054" cy="322" r="5.44" fill="#006F83"/>
+<rect x="945" y="405" width="218" height="85" fill="#D4F1F8"/>
+<circle cx="1054" cy="447" r="16" fill="#006F83"/>
+<circle cx="1054" cy="447" r="13.44" fill="#FFFFFF"/>
+<circle cx="1054" cy="447" r="5.44" fill="#006F83"/>
+<rect x="945" y="530" width="218" height="85" fill="#D4F1F8"/>
+<circle cx="1054" cy="572" r="16" fill="#006F83"/>
+<circle cx="1054" cy="572" r="13.44" fill="#FFFFFF"/>
+<circle cx="1054" cy="572" r="5.44" fill="#006F83"/>
+<rect x="945" y="655" width="218" height="85" fill="#D4F1F8"/>
+<circle cx="1054" cy="697" r="16" fill="#006F83"/>
+<circle cx="1054" cy="697" r="13.44" fill="#FFFFFF"/>
+<circle cx="1054" cy="697" r="5.44" fill="#006F83"/>
+<line x1="945" y1="280" x2="945" y2="740" stroke="#122E46" stroke-width="3"/>
+<line x1="881" y1="280" x2="937" y2="280" stroke="#476277" stroke-width="1.5"/>
+<line x1="881" y1="365" x2="937" y2="365" stroke="#476277" stroke-width="1.5"/>
+<line x1="900" y1="288" x2="900" y2="357" stroke="#476277" stroke-width="2"/>
+<polygon points="900,365 904.8,355 895.2,355" fill="#476277"/>
+<polygon points="900,280 895.2,290 904.8,290" fill="#476277"/>
+<text x="884" y="330.56" font-size="21" fill="#476277" font-weight="700" text-anchor="end">0.9</text>
+<line x1="900" y1="372.2" x2="900" y2="397.8" stroke="#476277" stroke-width="2"/>
+<polygon points="900,405 904.32,396 895.68,396" fill="#476277"/>
+<polygon points="900,365 895.68,374 904.32,374" fill="#476277"/>
+<text x="884" y="392.56" font-size="21" fill="#476277" font-weight="700" text-anchor="end">0.4</text>
+<line x1="881" y1="405" x2="937" y2="405" stroke="#476277" stroke-width="1.5"/>
+<line x1="945" y1="748" x2="945" y2="797" stroke="#476277" stroke-width="1.5"/>
+<line x1="1163" y1="748" x2="1163" y2="797" stroke="#476277" stroke-width="1.5"/>
+<line x1="1189" y1="748" x2="1189" y2="797" stroke="#476277" stroke-width="1.5"/>
+<line x1="953" y1="775" x2="1155" y2="775" stroke="#476277" stroke-width="2"/>
+<polygon points="1163,775 1153,770.2 1153,779.8" fill="#476277"/>
+<polygon points="945,775 955,779.8 955,770.2" fill="#476277"/>
+<rect x="1023" y="756" width="62" height="38" fill="#FFFFFF"/>
+<text x="1054" y="781.56" font-size="21" fill="#476277" font-weight="700" text-anchor="middle">1.6</text>
+<line x1="1176" y1="775" x2="1220" y2="775" stroke="#C84A17" stroke-width="2"/>
+<text x="1229" y="781.56" font-size="21" fill="#C84A17" font-weight="700" text-anchor="start">铝盖 0.2 mm</text>
+<text x="818" y="246.84" font-size="19" fill="#476277" font-weight="400" text-anchor="start">尺寸单位  mm</text>
+<text x="1332" y="295.28" font-size="23" fill="#C84A17" font-weight="700" text-anchor="middle">单侧均匀热流</text>
+<line x1="1401" y1="324" x2="1205.6" y2="324" stroke="#C84A17" stroke-width="4"/>
+<polygon points="1192,324 1209,332.16 1209,315.84" fill="#C84A17"/>
+<line x1="1401" y1="377" x2="1205.6" y2="377" stroke="#C84A17" stroke-width="4"/>
+<polygon points="1192,377 1209,385.16 1209,368.84" fill="#C84A17"/>
+<line x1="1401" y1="430" x2="1205.6" y2="430" stroke="#C84A17" stroke-width="4"/>
+<polygon points="1192,430 1209,438.16 1209,421.84" fill="#C84A17"/>
+<line x1="1401" y1="483" x2="1205.6" y2="483" stroke="#C84A17" stroke-width="4"/>
+<polygon points="1192,483 1209,491.16 1209,474.84" fill="#C84A17"/>
+<line x1="1401" y1="536" x2="1205.6" y2="536" stroke="#C84A17" stroke-width="4"/>
+<polygon points="1192,536 1209,544.16 1209,527.84" fill="#C84A17"/>
+<line x1="1401" y1="589" x2="1205.6" y2="589" stroke="#C84A17" stroke-width="4"/>
+<polygon points="1192,589 1209,597.16 1209,580.84" fill="#C84A17"/>
+<line x1="1401" y1="642" x2="1205.6" y2="642" stroke="#C84A17" stroke-width="4"/>
+<polygon points="1192,642 1209,650.16 1209,633.84" fill="#C84A17"/>
+<line x1="1401" y1="695" x2="1205.6" y2="695" stroke="#C84A17" stroke-width="4"/>
+<polygon points="1192,695 1209,703.16 1209,686.84" fill="#C84A17"/>
+<text x="1324" y="736.56" font-size="21" fill="#C84A17" font-weight="700" text-anchor="middle">+Y 侧外壁</text>
+<line x1="1175" y1="478.4" x2="1175" y2="411.6" stroke="#122E46" stroke-width="3.5"/>
+<polygon points="1175,402 1169.24,414 1180.76,414" fill="#122E46"/>
+<polygon points="1175,488 1180.76,476 1169.24,476" fill="#122E46"/>
+<line x1="1166" y1="510" x2="1015.4" y2="510" stroke="#122E46" stroke-width="3.5"/>
+<polygon points="1005,510 1018,516.24 1018,503.76" fill="#122E46"/>
+<text x="812" y="517.92" font-size="22" fill="#122E46" font-weight="700" text-anchor="start">铝肋</text>
+<line x1="869" y1="510" x2="985" y2="510" stroke="#122E46" stroke-width="1.5"/>
+<text x="1054" y="641.84" font-size="19" fill="#122E46" font-weight="700" text-anchor="middle">沿肋导热</text>
+<rect x="54" y="840" width="1412" height="116" fill="#F2F7FA"/>
+<rect x="54" y="840" width="6" height="116" fill="#006F83"/>
+<text x="85" y="905.64" font-size="24" fill="#006F83" font-weight="700" text-anchor="start">计算范围</text>
+<line x1="278" y1="865" x2="278" y2="932" stroke="#B6CBD6" stroke-width="2"/>
+<text x="309" y="882.28" font-size="23" fill="#122E46" font-weight="700" text-anchor="start">只分析下游冷板。单板入口取实验总流量的 50%，不求解两块板之间的流量分配。</text>
+<text x="309" y="927.56" font-size="21" fill="#476277" font-weight="400" text-anchor="start">48 条微通道各自的流量与入口干度由板内网络求解。图中截面尺寸未按比例绘制。</text>
+</svg>
